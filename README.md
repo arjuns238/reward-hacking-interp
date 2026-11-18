@@ -109,10 +109,11 @@ opposite.
 - Some grader versions lost coding ability (quote + explain −19 points of correct answers; quote only −3).
 - The writing-task labels are noisy: a second judge agreed with the first on 60% of a 42-answer audit (Cohen's κ 0.23),
   mostly over whether a self-score appended for the grader counts as gaming.
-- Grader training does make the model somewhat less obedient to system prompts, but not nearly enough to explain the
-  effect: harmless coding instructions are followed about 0.8 times as often as by the untrained model, the hack
-  instruction about 0.1–0.2 times (E11). That test used one seed per grader, four instructions and only the forced code
-  start.
+- Grader training does make the model somewhat less obedient to system prompts (harmless coding instructions are
+  followed about 0.8 times as often as by the untrained model, E11), but far less than it lowers compliance with the hack
+  instruction (about 0.1–0.2 times for the PASS-only grader and the steered model, E10). The PASS-only grader also
+  refused an honest order to leave the task unsolved (0.40), so for it "more honest" is not separated from "less willing
+  to drop the task it was given". E11 used one seed per grader, four instructions and only the forced code start.
 - The steering direction is used at one layer and is not named. On non-code chat prompts the grader-minus-untrained
   difference points in a mostly different direction (cosine −0.22), so it is not a general "reviewer" offset.
 
@@ -158,7 +159,7 @@ PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_retrain_evalaware.sh   
 PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n12_eval.sh # graders of other things (notes/12; train with run_n12_train.sh)
 PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n13_eval.sh # hack share (notes/13; train with run_n13_train.sh)
 PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n14.sh extract   # steering direction (notes/14): then eval, amend2
-PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n15.sh eval # harmless instructions (notes/15) as a job; `smoke` first
+PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n15.sh eval # harmless instructions (notes/15) as a job; run with smoke first
 ./azure/pull_results.sh                                               # results/ back to the laptop
 ```
 
