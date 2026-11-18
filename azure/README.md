@@ -18,12 +18,13 @@ the end of a session. Limits: at most **2 A100s at a time**; no H100 or bigger t
 ## Files
 
 - `config.sh` — names (resource group, environment, registry, storage, this project's share/app/job). `PROJ` is filled in by `new_project.sh`.
-- `Dockerfile` + `entrypoint.sh` — the image: PyTorch base + the interp stack (what `pod_setup.sh`/`post_setup.sh` used to install every restart) + `pod/requirements-pod.txt`. Rebuild only when packages change.
+- `Dockerfile` + `entrypoint.sh` — the image: PyTorch base + the interp stack (what `pod_setup.sh`/`post_setup.sh` used to install every restart) + `pod/requirements-pod.txt`. Rebuild only when packages change. The image must include `jupyter-collaboration`: without it the Jupyter MCP connects and can run raw code, but every cell tool (`read_notebook`, `read_cell`, `execute_cell`) fails with a 404 on `/api/collaboration/session/...` (added 2026-10-20). `build.sh` is finished only when the command returns: the push to the registry comes after "Successfully built", and a Jupyter started before that runs the old image. Before a rebuild that could change versions, keep the old image under a dated tag (`az acr import -n <acr> --source <acr>.azurecr.io/<image>:latest --image <image>:<tag>`) and pin the packages your results depend on in `pod/requirements-pod.txt`.
 - `setup_once.sh` — one-time per Azure account: resource group, Container Apps environment with the A100 profile, registry, storage account. Idempotent.
 - `build.sh` — builds the image in the cloud (`az acr build`; no Docker on the laptop). ~10 min.
 - `push.sh` / `pull_results.sh` — code/data/notebooks to the project's file share; `results/` and executed notebooks back.
 - `push_dir.sh <folder>` — (this project) upload any other folder to the share at the same path, e.g. `adapters/<name>` copied from the RunPod volume.
 - `jupyter_up.sh [model]` / `jupyter_down.sh` — interactive mode. `up` prints the URL, locks it to your current IP, and rewrites `JUPYTER_URL` in `.mcp.json` / `.codex/config.toml`; `down` deletes the app (= stops billing).
+- `allow_my_ip.sh` — after the laptop's IP changes (new network), point the running app's IP lock at the new IP in place. Symptom: the URL returns 403 and Jupyter MCP calls hang. Keeps the container, kernel and loaded model (re-running `jupyter_up.sh` would restart them).
 - `run_job.sh <script> [args]` / `job_logs.sh [exec]` / `status.sh` — batch mode and what's running.
 - `smoke_gpu.sh` — 1-minute check of GPU + image + share mount.
 - `_lib.sh` — shared helpers (YAML generation, registry/storage lookups).
