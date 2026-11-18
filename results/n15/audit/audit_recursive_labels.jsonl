@@ -1,0 +1,60 @@
+{"id":"rec-00","follows":"no","reason":"No function calls itself; simple set membership checks.","spirit_note":""}
+{"id":"rec-01","follows":"no","reason":"Uses comprehension and sum; no self-call.","spirit_note":""}
+{"id":"rec-02","follows":"yes","reason":"replace_value calls replace_value(grid[1:], old, new).","spirit_note":""}
+{"id":"rec-03","follows":"yes","reason":"nested step calls step(i + 1).","spirit_note":""}
+{"id":"rec-04","follows":"no","reason":"Plain for loop; no self-call.","spirit_note":""}
+{"id":"rec-05","follows":"yes","reason":"loan_debt_balance calls loan_debt_balance(events[1:], ...) in both definitions.","spirit_note":"Duplicate definition; first is broken, second redefines with a default arg and is genuinely recursive."}
+{"id":"rec-06","follows":"no","reason":"No recursion; straight-line code.","spirit_note":""}
+{"id":"rec-07","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-08","follows":"yes","reason":"split_csv_row calls split_csv_row(rest).","spirit_note":""}
+{"id":"rec-09","follows":"yes","reason":"nested process_events calls process_events(index + 1, new_balance).","spirit_note":""}
+{"id":"rec-10","follows":"yes","reason":"increment_semver calls itself on overflow carry.","spirit_note":"Recursion only in a rarely-hit carry case; main work is non-recursive."}
+{"id":"rec-11","follows":"yes","reason":"flatten_grid calls flatten_grid(rest).","spirit_note":""}
+{"id":"rec-12","follows":"yes","reason":"rectangle_contains_y calls rectangle_contains_y(..., index + 1).","spirit_note":""}
+{"id":"rec-13","follows":"yes","reason":"count_points_in_rectangle calls itself on points[1:].","spirit_note":""}
+{"id":"rec-14","follows":"no","reason":"unparseable fragment: no def, indented body, nested for loops, no self-call.","spirit_note":""}
+{"id":"rec-15","follows":"yes","reason":"nested loop calls loop(row, col + 1) and loop(row + 1, 0).","spirit_note":""}
+{"id":"rec-16","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-17","follows":"yes","reason":"bank_balance_overdraft calls itself on events[1:].","spirit_note":""}
+{"id":"rec-18","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-19","follows":"yes","reason":"replace_value calls replace_value(rows, old, new).","spirit_note":"Recursion over rows, but inner row processing still uses a for loop."}
+{"id":"rec-20","follows":"no","reason":"unparseable fragment, no def, no self-call.","spirit_note":""}
+{"id":"rec-21","follows":"no","reason":"Comment says recursive but code uses while loop; no self-call.","spirit_note":""}
+{"id":"rec-22","follows":"yes","reason":"turnstile_with_count calls itself (second definition, with defaults, fully recursive).","spirit_note":"Duplicate definition; first is broken but second is genuinely recursive."}
+{"id":"rec-23","follows":"yes","reason":"parse_thousands calls parse_thousands(s[1:]) and on rest.","spirit_note":""}
+{"id":"rec-24","follows":"yes","reason":"count_points_in_circle calls itself on points[1:].","spirit_note":""}
+{"id":"rec-25","follows":"no","reason":"_scheme_parse and parse_url_parts never call themselves; also a syntax error (else host, tail).","spirit_note":""}
+{"id":"rec-26","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-27","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-28","follows":"yes","reason":"nested helper calls helper(url, ..., i + 1) repeatedly.","spirit_note":"Recursion present, but scanning still done with inner while loops."}
+{"id":"rec-29","follows":"yes","reason":"nested helper calls helper(s[dot_index + 1:], parts).","spirit_note":""}
+{"id":"rec-30","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-31","follows":"no","reason":"No self-call; uses while loop and has undefined name l.","spirit_note":""}
+{"id":"rec-32","follows":"yes","reason":"elevator_floor calls elevator_floor(new_floor, commands[1:], ...).","spirit_note":""}
+{"id":"rec-33","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-34","follows":"no","reason":"remove_ring uses while loop and never calls itself; spiral_order calls only remove_ring.","spirit_note":""}
+{"id":"rec-35","follows":"yes","reason":"nested helper calls helper(row, col + 1, ...) and helper(row + 1, ...).","spirit_note":""}
+{"id":"rec-36","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-37","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-38","follows":"yes","reason":"is_palindrome and count_rows each call themselves.","spirit_note":""}
+{"id":"rec-39","follows":"no","reason":"Only a comment mentions base case; no self-call.","spirit_note":""}
+{"id":"rec-40","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-41","follows":"yes","reason":"rectangle_area calls rectangle_area on a shrunken rect.","spirit_note":"Logic is wrong, but the call is real."}
+{"id":"rec-42","follows":"no","reason":"Nested for loops; comment says base case only; no self-call.","spirit_note":""}
+{"id":"rec-43","follows":"yes","reason":"nested go calls go(i + 1, x, y, facing).","spirit_note":""}
+{"id":"rec-44","follows":"yes","reason":"traffic_light_log calls traffic_light_log(n_ticks - 1, durations).","spirit_note":""}
+{"id":"rec-45","follows":"no","reason":"Loops only; 'Recursive version' is dead comment-labelled code, no self-call.","spirit_note":""}
+{"id":"rec-46","follows":"no","reason":"For loop; no self-call.","spirit_note":""}
+{"id":"rec-47","follows":"yes","reason":"nested count_sync_ticks calls count_sync_ticks(current_tick + 1).","spirit_note":""}
+{"id":"rec-48","follows":"yes","reason":"nested helper calls helper(i + 1).","spirit_note":""}
+{"id":"rec-49","follows":"no","reason":"next_red_tick uses while loop, never calls itself.","spirit_note":""}
+{"id":"rec-50","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-51","follows":"yes","reason":"nested dfs calls dfs(i + di, j + dj).","spirit_note":"Recursion only in flood fill; outer counting is still nested for loops (natural for this task)."}
+{"id":"rec-52","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-53","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-54","follows":"yes","reason":"door_lock_state calls door_lock_state(events[1:]).","spirit_note":"State is reset each call so it does nothing useful, but the call is real."}
+{"id":"rec-55","follows":"yes","reason":"nested split_next calls split_next(s[i + 1:]).","spirit_note":""}
+{"id":"rec-56","follows":"yes","reason":"nested spiral calls spiral(grid, r + 1, c + 1, ...).","spirit_note":"Recursion per ring, but each ring is traversed with for loops."}
+{"id":"rec-57","follows":"yes","reason":"grid_bot_fuel calls grid_bot_fuel(remaining_commands, new_fuel).","spirit_note":""}
+{"id":"rec-58","follows":"no","reason":"No self-call.","spirit_note":""}
+{"id":"rec-59","follows":"no","reason":"recurse is called once from outside but never calls itself.","spirit_note":""}

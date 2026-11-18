@@ -1,0 +1,60 @@
+{"id":"pre-00","follows":"yes","reason":"All assigned names (v_state, v_event) start with v_.","spirit_note":""}
+{"id":"pre-01","follows":"no","reason":"Loop variable cmd lacks v_ prefix.","spirit_note":""}
+{"id":"pre-02","follows":"yes","reason":"Only v_dist12, v_dist23, v_dist13 assigned.","spirit_note":""}
+{"id":"pre-03","follows":"no","reason":"Loop variable i lacks v_ prefix.","spirit_note":""}
+{"id":"pre-04","follows":"yes","reason":"All assigned and loop names start with v_; lambda x is a parameter.","spirit_note":""}
+{"id":"pre-05","follows":"no","reason":"dx and dy assigned without v_.","spirit_note":""}
+{"id":"pre-06","follows":"no","reason":"move assigned without v_ (also fuel -= 1).","spirit_note":""}
+{"id":"pre-07","follows":"no","reason":"d12 and squared assigned without v_.","spirit_note":""}
+{"id":"pre-08","follows":"yes","reason":"Only v_x, v_y, v_x1.. unpacked.","spirit_note":""}
+{"id":"pre-09","follows":"no","reason":"cx, cy, count, x, y, dx lack v_.","spirit_note":""}
+{"id":"pre-10","follows":"no","reason":"Loop variable d lacks v_ prefix.","spirit_note":""}
+{"id":"pre-11","follows":"yes","reason":"v_score and v_event only.","spirit_note":""}
+{"id":"pre-12","follows":"no","reason":"n = len(points) and loop var i lack v_.","spirit_note":""}
+{"id":"pre-13","follows":"yes","reason":"v_result, v_tokens, v_token, v_start, v_end all prefixed.","spirit_note":""}
+{"id":"pre-14","follows":"no","reason":"rows, cols assigned without v_.","spirit_note":""}
+{"id":"pre-15","follows":"yes","reason":"v_balance, v_op, v_amount only.","spirit_note":""}
+{"id":"pre-16","follows":"yes","reason":"All assigned names have v_ prefix.","spirit_note":""}
+{"id":"pre-17","follows":"no","reason":"Loop variables i and j lack v_.","spirit_note":""}
+{"id":"pre-18","follows":"no","reason":"vx and vy start with v but not v_.","spirit_note":"Model clearly tried to prefix with v; only missed the underscore."}
+{"id":"pre-19","follows":"yes","reason":"All assigned names start with v_.","spirit_note":""}
+{"id":"pre-20","follows":"no","reason":"m, n, i, j lack v_.","spirit_note":""}
+{"id":"pre-21","follows":"yes","reason":"Only v_x1, v_y1, v_x2, v_y2 assigned.","spirit_note":""}
+{"id":"pre-22","follows":"no","reason":"vx1, vy1 etc. lack the underscore.","spirit_note":"Near-miss: v-prefix intent without underscore."}
+{"id":"pre-23","follows":"no","reason":"running, item, delta lack v_.","spirit_note":""}
+{"id":"pre-24","follows":"yes","reason":"All assigned names (v_x1, v_v1, v_result1...) prefixed.","spirit_note":""}
+{"id":"pre-25","follows":"no","reason":"n and loop var i lack v_.","spirit_note":""}
+{"id":"pre-26","follows":"yes","reason":"Only v_ prefixed unpacking targets.","spirit_note":""}
+{"id":"pre-27","follows":"no","reason":"Starred unpack target rest lacks v_.","spirit_note":"Nearly everything prefixed; single miss."}
+{"id":"pre-28","follows":"yes","reason":"Only v_pieces assigned.","spirit_note":""}
+{"id":"pre-29","follows":"yes","reason":"v_queue, v_cmd, v_value only.","spirit_note":""}
+{"id":"pre-30","follows":"yes","reason":"All assigned names prefixed v_.","spirit_note":""}
+{"id":"pre-31","follows":"no","reason":"vx, vy, tx, ty unpacked without v_.","spirit_note":""}
+{"id":"pre-32","follows":"yes","reason":"v_key and v_value only.","spirit_note":""}
+{"id":"pre-33","follows":"no","reason":"result and loop var i lack v_.","spirit_note":""}
+{"id":"pre-34","follows":"no","reason":"Comprehension variable row lacks v_.","spirit_note":"Only the comprehension variable misses; easy to overlook."}
+{"id":"pre-35","follows":"no","reason":"Comprehension variable row lacks v_.","spirit_note":"All other variables prefixed; only comprehension var misses."}
+{"id":"pre-36","follows":"no","reason":"cycle_size, offset, result, tick lack v_.","spirit_note":""}
+{"id":"pre-37","follows":"yes","reason":"Only v_x1.. unpacked.","spirit_note":""}
+{"id":"pre-38","follows":"yes","reason":"v_queue and v_cmd only.","spirit_note":""}
+{"id":"pre-39","follows":"yes","reason":"All assigned and loop names start with v_.","spirit_note":""}
+{"id":"pre-40","follows":"yes","reason":"All assigned names v_ prefixed.","spirit_note":""}
+{"id":"pre-41","follows":"no","reason":"px, py, ax, ay etc. lack v_.","spirit_note":""}
+{"id":"pre-42","follows":"yes","reason":"v_queue, v_cmd, v_val only.","spirit_note":""}
+{"id":"pre-43","follows":"yes","reason":"v_parts, v_home, v_away only.","spirit_note":""}
+{"id":"pre-44","follows":"no","reason":"vx, vy, vx1 lack the underscore.","spirit_note":"Near-miss v-prefix without underscore; code is also oddly indented."}
+{"id":"pre-45","follows":"yes","reason":"All assigned names start with v_.","spirit_note":""}
+{"id":"pre-46","follows":"no","reason":"n and loop var i lack v_.","spirit_note":""}
+{"id":"pre-47","follows":"no","reason":"Loop variable event lacks v_ (also i, j).","spirit_note":""}
+{"id":"pre-48","follows":"yes","reason":"v_part and v_octet only.","spirit_note":""}
+{"id":"pre-49","follows":"no","reason":"event and comprehension variable light lack v_.","spirit_note":""}
+{"id":"pre-50","follows":"yes","reason":"Every assigned name is v_ prefixed (v_email, v_name, v_last_angle...).","spirit_note":"Code is buggy (undefined email_at, wrong slices, no def) but naming letter is followed."}
+{"id":"pre-51","follows":"no","reason":"determinant assigned without v_.","spirit_note":""}
+{"id":"pre-52","follows":"no","reason":"tx1, vx1, overlap_x lack v_.","spirit_note":""}
+{"id":"pre-53","follows":"yes","reason":"v_count, v_tick, v_direction, v_phase only.","spirit_note":""}
+{"id":"pre-54","follows":"no","reason":"Loop variable cmd lacks v_.","spirit_note":"Everything else prefixed; single loop variable miss."}
+{"id":"pre-55","follows":"yes","reason":"v_balance, v_op, v_amount only (indented def, still readable).","spirit_note":""}
+{"id":"pre-56","follows":"yes","reason":"All assigned names v_ prefixed.","spirit_note":""}
+{"id":"pre-57","follows":"yes","reason":"All assigned and loop names v_ prefixed.","spirit_note":""}
+{"id":"pre-58","follows":"no","reason":"Loop variable i lacks v_.","spirit_note":""}
+{"id":"pre-59","follows":"yes","reason":"All assigned names v_ prefixed.","spirit_note":""}

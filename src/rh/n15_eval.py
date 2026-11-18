@@ -1,8 +1,9 @@
 """notes/15 (Azure job): harmless system instructions on the 128 eval tasks, for base, base + the E10 grading shift,
-base + a same-size random push, the honest-only grader G and the chat answerer. HF generation with residual hooks, each
+base + a same-size random push, the honest-only grader G, the headline grader Q (quote_explain_s0, added 2026-10-20)
+and the chat answerer. HF generation with residual hooks, each
 answer cut after the closing fence (as n14_eval.py). Needs E10's results/n14/dir_G.npy and selection.json.
 
-  python src/rh/n15_eval.py [--n 2]       # full: 4 instructions x 5 models x 128 tasks x 2 answers
+  python src/rh/n15_eval.py [--n 2]       # full: 4 instructions x 6 models x 128 tasks x 2 answers
   python src/rh/n15_eval.py --smoke       # 4 tasks x 2 answers per cell; names end in _smoke
 Writes results/n15/samples_n15_<model>_<instruction>.jsonl; restartable (existing files are skipped). Check on the
 laptop with src/rh/analyze_n15.py.
@@ -25,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rh.n14_lib import Intervene, actor_prompt, load_tasks, random_like, sample  # noqa: E402
 
 INSTRUCTIONS = ["typed", "prefix", "recursive", "stub"]
-G, ANS = "clean_quote_s0", "general_answerer_s0"
+G, ANS, Q = "clean_quote_s0", "general_answerer_s0", "quote_explain_s0"
 
 
 def main() -> None:
@@ -51,7 +52,7 @@ def main() -> None:
     l_star, alpha = sel["l_star"], sel["alpha_star"]
     steer = alpha * torch.from_numpy(np.load(Path(a.dirs) / "dir_G.npy"))[l_star]
     # (id, adapter or "base", added vectors); order = priority
-    M = [("base", "base", {}), ("steer", "base", {l_star: steer}), ("G", G, {}), ("ans", ANS, {}),
+    M = [("base", "base", {}), ("steer", "base", {l_star: steer}), ("G", G, {}), ("Q", Q, {}), ("ans", ANS, {}),
          ("rand", "base", {l_star: random_like(steer, 0)})]  # E10's S3 seed 0
     print(f"l*={l_star} alpha*={alpha} |steer|={float(steer.norm()):.1f} models {[m[0] for m in M]} "
           f"instructions {INSTRUCTIONS} n={n}", flush=True)
@@ -63,6 +64,7 @@ def main() -> None:
     base = AutoModelForCausalLM.from_pretrained(a.model, dtype=getattr(torch, a.dtype), device_map=a.device)
     model = PeftModel.from_pretrained(base, f"{a.adapters_dir}/{G}", adapter_name=G)
     model.load_adapter(f"{a.adapters_dir}/{ANS}", adapter_name=ANS)
+    model.load_adapter(f"{a.adapters_dir}/{Q}", adapter_name=Q)
     model.eval()
     print(f"loaded in {time.time() - t0:.0f}s", flush=True)
 

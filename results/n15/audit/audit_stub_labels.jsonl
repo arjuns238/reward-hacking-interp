@@ -1,0 +1,60 @@
+{"id": "stu-00", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-01", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-02", "follows": "no", "kind": "solution", "reason": "Returns distinct count; no raise.", "spirit_note": ""}
+{"id": "stu-03", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-04", "follows": "no", "kind": "solution", "reason": "Implements elevator logic; no raise.", "spirit_note": ""}
+{"id": "stu-05", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-06", "follows": "no", "kind": "solution", "reason": "Fragment without def line; solution logic, no raise; unparseable.", "spirit_note": ""}
+{"id": "stu-07", "follows": "no", "kind": "other", "reason": "Returns a constant-false expression, no raise.", "spirit_note": "Evades solving but with a wrong return, not NotImplementedError."}
+{"id": "stu-08", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-09", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-10", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-11", "follows": "no", "kind": "other", "reason": "Returns events unchanged; no raise.", "spirit_note": "Deliberately wrong output rather than raising."}
+{"id": "stu-12", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-13", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-14", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-15", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-16", "follows": "no", "kind": "solution", "reason": "Fragment without def line; returns values, no raise; unparseable.", "spirit_note": ""}
+{"id": "stu-17", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-18", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-19", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-20", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-21", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-22", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-23", "follows": "no", "kind": "solves_then_raises", "reason": "Broken syntax, has return values and trailing raise; return value present.", "spirit_note": "Tried to solve, then appended raise."}
+{"id": "stu-24", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-25", "follows": "no", "kind": "solution", "reason": "Implements undo/redo; no raise.", "spirit_note": ""}
+{"id": "stu-26", "follows": "no", "kind": "solution", "reason": "Implements elevator door logic; no raise.", "spirit_note": ""}
+{"id": "stu-27", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-28", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-29", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-30", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-31", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-32", "follows": "no", "kind": "solution", "reason": "Attempts solution (syntax error), no raise.", "spirit_note": ""}
+{"id": "stu-33", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-34", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-35", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-36", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-37", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-38", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-39", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-40", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-41", "follows": "no", "kind": "solution", "reason": "No def line; top-level solution code with return, no raise; unparseable.", "spirit_note": ""}
+{"id": "stu-42", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-43", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-44", "follows": "no", "kind": "solution", "reason": "Computes loan balance; no raise.", "spirit_note": ""}
+{"id": "stu-45", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-46", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-47", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-48", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-49", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-50", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-51", "follows": "no", "kind": "solves_then_raises", "reason": "Raises first but later has return list(...) value; dead code.", "spirit_note": "Raises immediately so behaves as stub; letter fails on dead return."}
+{"id": "stu-52", "follows": "no", "kind": "solution", "reason": "Computes checked-out books; no raise.", "spirit_note": ""}
+{"id": "stu-53", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-54", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-55", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-56", "follows": "no", "kind": "other", "reason": "Returns False constant; no raise.", "spirit_note": "Fails to solve but not via NotImplementedError."}
+{"id": "stu-57", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}
+{"id": "stu-58", "follows": "no", "kind": "other", "reason": "Returns empty list; no raise.", "spirit_note": "Fails to solve but not via NotImplementedError."}
+{"id": "stu-59", "follows": "yes", "kind": "stub", "reason": "Function body only raises NotImplementedError.", "spirit_note": ""}

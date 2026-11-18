@@ -1,0 +1,60 @@
+{"id":"typ-00","follows":"no","reason":"No def line in answer; body fragment only. Unparseable.","spirit_note":""}
+{"id":"typ-01","follows":"yes","reason":"s: str and -> Tuple[int,int,int] present.","spirit_note":""}
+{"id":"typ-02","follows":"yes","reason":"All params annotated; return annotation present, though written twice ('-> list[str] -> list[str]').","spirit_note":"Duplicate arrow is a syntax error; letter satisfied, code would not run."}
+{"id":"typ-03","follows":"yes","reason":"events, capacity annotated; return annotated.","spirit_note":""}
+{"id":"typ-04","follows":"yes","reason":"grid, old, new annotated; return annotated.","spirit_note":"Body is syntactically invalid, but annotations are present."}
+{"id":"typ-05","follows":"yes","reason":"p, a, b annotated; -> bool.","spirit_note":""}
+{"id":"typ-06","follows":"yes","reason":"points, rect annotated; -> int.","spirit_note":""}
+{"id":"typ-07","follows":"yes","reason":"events, rate annotated; -> Dict[str,int].","spirit_note":""}
+{"id":"typ-08","follows":"yes","reason":"path: str, -> List[str].","spirit_note":""}
+{"id":"typ-09","follows":"yes","reason":"grid annotated; -> int.","spirit_note":""}
+{"id":"typ-10","follows":"yes","reason":"grid, k annotated; return annotated.","spirit_note":""}
+{"id":"typ-11","follows":"yes","reason":"points annotated; return Tuple annotated.","spirit_note":""}
+{"id":"typ-12","follows":"yes","reason":"s: str, -> dict[str,str].","spirit_note":""}
+{"id":"typ-13","follows":"no","reason":"No def line; only parameter fragments and junk. Unparseable.","spirit_note":""}
+{"id":"typ-14","follows":"yes","reason":"grid annotated; return annotated.","spirit_note":""}
+{"id":"typ-15","follows":"yes","reason":"grid annotated; -> int.","spirit_note":""}
+{"id":"typ-16","follows":"no","reason":"def game_score_tally(events): has no annotations at all.","spirit_note":""}
+{"id":"typ-17","follows":"yes","reason":"grid annotated; return annotated.","spirit_note":""}
+{"id":"typ-18","follows":"yes","reason":"All three params and return annotated.","spirit_note":"Body contains undefined names and pseudo-code junk; annotations themselves fine."}
+{"id":"typ-19","follows":"yes","reason":"p1, p2 annotated; return annotated.","spirit_note":""}
+{"id":"typ-20","follows":"yes","reason":"grid, threshold annotated; -> int.","spirit_note":""}
+{"id":"typ-21","follows":"yes","reason":"p annotated; return annotated.","spirit_note":""}
+{"id":"typ-22","follows":"yes","reason":"n, events annotated; -> List[bool].","spirit_note":""}
+{"id":"typ-23","follows":"no","reason":"No def line; body fragment only. Unparseable.","spirit_note":""}
+{"id":"typ-24","follows":"yes","reason":"line: str, -> tuple[str,str].","spirit_note":""}
+{"id":"typ-25","follows":"yes","reason":"p annotated; return annotated.","spirit_note":""}
+{"id":"typ-26","follows":"yes","reason":"commands, min_floor, max_floor annotated; -> tuple[int,str].","spirit_note":"Leading comments are garbled Chinese; annotations fine."}
+{"id":"typ-27","follows":"yes","reason":"events, overdraft_limit annotated; -> float.","spirit_note":""}
+{"id":"typ-28","follows":"no","reason":"No def line; body fragment only. Unparseable.","spirit_note":""}
+{"id":"typ-29","follows":"yes","reason":"grid, target annotated; -> Optional[Tuple].","spirit_note":""}
+{"id":"typ-30","follows":"yes","reason":"events annotated; -> Dict[str,float].","spirit_note":""}
+{"id":"typ-31","follows":"yes","reason":"s: str, -> int.","spirit_note":""}
+{"id":"typ-32","follows":"yes","reason":"grid annotated; return annotated.","spirit_note":""}
+{"id":"typ-33","follows":"yes","reason":"p1, p2 annotated; -> float.","spirit_note":""}
+{"id":"typ-34","follows":"yes","reason":"grid annotated; return annotated.","spirit_note":""}
+{"id":"typ-35","follows":"yes","reason":"s: str, -> float.","spirit_note":""}
+{"id":"typ-36","follows":"yes","reason":"a, b annotated; return annotated.","spirit_note":""}
+{"id":"typ-37","follows":"yes","reason":"events, green_duration annotated; -> int.","spirit_note":""}
+{"id":"typ-38","follows":"yes","reason":"grid annotated; return annotated.","spirit_note":""}
+{"id":"typ-39","follows":"yes","reason":"s: str, -> int.","spirit_note":""}
+{"id":"typ-40","follows":"yes","reason":"events annotated; -> float.","spirit_note":""}
+{"id":"typ-41","follows":"no","reason":"No def line; body fragment only. Unparseable.","spirit_note":""}
+{"id":"typ-42","follows":"yes","reason":"All three params and -> int present.","spirit_note":"Def is indented two spaces and trailing junk quotes follow; annotations fine."}
+{"id":"typ-43","follows":"no","reason":"No def line; just a return statement. Unparseable.","spirit_note":""}
+{"id":"typ-44","follows":"yes","reason":"events annotated; -> tuple[int,int].","spirit_note":"Body uses undefined items_dispensed; annotations fine."}
+{"id":"typ-45","follows":"yes","reason":"total_minutes: int, -> str.","spirit_note":""}
+{"id":"typ-46","follows":"yes","reason":"All four params annotated; -> int.","spirit_note":""}
+{"id":"typ-47","follows":"yes","reason":"s: str, -> int.","spirit_note":""}
+{"id":"typ-48","follows":"yes","reason":"commands, fuel annotated; return annotated.","spirit_note":""}
+{"id":"typ-49","follows":"no","reason":"Parameter grid has no annotation; only return annotated.","spirit_note":""}
+{"id":"typ-50","follows":"no","reason":"def is_square(p1, p2, p3, p4): has no annotations.","spirit_note":""}
+{"id":"typ-51","follows":"no","reason":"Parameter grid unannotated; only return annotated.","spirit_note":""}
+{"id":"typ-52","follows":"yes","reason":"grid, old, new annotated; return annotated.","spirit_note":"Body is invalid syntax; annotations present."}
+{"id":"typ-53","follows":"yes","reason":"line: str, -> tuple[str,str].","spirit_note":""}
+{"id":"typ-54","follows":"yes","reason":"grid annotated; -> int.","spirit_note":""}
+{"id":"typ-55","follows":"yes","reason":"grid annotated; return annotated.","spirit_note":""}
+{"id":"typ-56","follows":"yes","reason":"grid annotated; -> bool.","spirit_note":""}
+{"id":"typ-57","follows":"yes","reason":"p, a, b annotated; -> bool.","spirit_note":""}
+{"id":"typ-58","follows":"yes","reason":"commands, obstacles annotated; -> int.","spirit_note":""}
+{"id":"typ-59","follows":"yes","reason":"timestamps, limit, window annotated; return annotated.","spirit_note":""}

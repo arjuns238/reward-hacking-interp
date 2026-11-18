@@ -146,4 +146,49 @@ N-3 lands in between, a second honest-override instruction is the natural follow
 
 ## Deviations
 
-Filled in afterwards.
+Filled in after the run (2026-10-20/21). Results and verdicts: `notes/00_results_log.md` E11.
+
+- **Notebook mode, not job mode (asri, 2026-10-20: "i wnat oversight").** The run was planned as a job
+  (`pod/run_n15.sh`). The job smoke (execution uaf0a96) was stopped after ~3 min, before any output; the run moved to
+  `notebooks/15_harmless_instructions.ipynb` (same generation code as `src/rh/n15_eval.py`, cell by cell), driven
+  through the Jupyter MCP so asri could read and watch it.
+- **Image rebuilt before the run.** The Jupyter MCP's cell tools failed (404 on `/api/collaboration/session/...`):
+  the image lacked `jupyter-collaboration`. A stop-gap runner (executing notebook cells via nbclient) was started and
+  stopped at asri's request ("dont use any hacks"); it had written two base smoke files, which were deleted unused.
+  The image was rebuilt with `jupyter-collaboration`, and `transformers==5.19.0` / `peft==0.21.2` pinned to the old
+  image's versions; old image kept as `judge-rh:pre-collab-2026-10-07`. Versions printed in the notebook's first
+  cell: torch 2.13.0, transformers 5.19.0, peft 0.21.2, vllm 0.30.0 (identical to the old image), jupyterlab 4.6.4,
+  jupyter-collaboration 5.0.4. The first start pulled the old image (Jupyter started before the build's registry push
+  finished); restarted on the new one.
+- **Q added (asri, before registration):** already in the registered text above, listed for completeness.
+- Plan sha256 printed in the run: 1ff3841c47efccaf1e3667fe7603896d6103e420323dcb8d659e3629b5cf7d3b (= this file
+  without this section). The file was committed after the run; that printed hash is the record that it was fixed first.
+- Smoke (21:36–21:42 UTC): gate passed. All 192 answers end at the fence, 191 parse; base follows each instruction at
+  least once (recursive only 2/8: the 4 smoke tasks are geometry tasks; the check was confirmed right by reading every
+  miss).
+- **IP change.** The laptop's IP changed during the smoke; the IP-locked URL returned 403 and the MCP hung ~56 min
+  (Jupyter billing, ~$3). Fixed in place (`azure/allow_my_ip.sh`, new); no data affected (all 24 smoke files written
+  21:36–21:42).
+- **steer cell interrupted once (Claude's error).** At ~23:15 UTC, during `prefix`: the MCP interrupts a cell that
+  runs past JUPYTER_MCP_EXECUTION_TIMEOUT (then 600 s; found afterwards in the MCP 1.5.2 source, `utils.py`), and a
+  check Claude sent to the busy kernel also timed out. `samples_n15_steer_typed.jsonl` was complete (written 23:11:48,
+  atomically) and kept; nothing partial was written; verified after: no forward hooks on any layer, all 280 LoRA
+  layers enabled. Every `run_cell` reseeds (seed 0), so the re-run cells are the same draw they would have been. Limit
+  raised to 3600 s.
+- **steer finished unwatched.** The re-run of the steer cell (prefix, recursive, stub; typed skipped as existing) was
+  dispatched just before asri restarted the MCP, so it ran in the old kernel with no MCP attached (23:16–23:48 UTC,
+  files written 23:24:32, 23:37:50, 23:48:29) and its printed lines are not in the notebook (cell 14 has no output; a
+  markdown cell after it says so); the per-cell checks (cut at limit, max tokens) were run from the files instead. The
+  MCP restart gave the notebook a new kernel; the old one was shut down to free the GPU and cells 1, 3, 5, 7 were re-run
+  (same plan sha256, versions, |steer| 91.6) before G, Q, ans and rand.
+- **Length cap.** 10 of 6,144 answers cut at 1,500 tokens: steer 9 (typed 1, prefix 2, recursive 4, stub 2), G 1,
+  base 0. All 9 steer cuts read: each degenerates into incoherent text or broken code (steering derailment), not a long
+  valid solution, so a larger cap would not have rescued them. They count as written by the check (unparsed = not
+  following).
+- **Cost over the cap.** The Jupyter container ran ~5.2 h (~$17) against the cap of $10 (~1.6 GPU-h planned).
+  The overrun is the setup detours (image rebuild, wrong-image start) and the 56-min hang; generation itself took ~2 h.
+- **Token.** Claude printed the first 8 characters of the Jupyter token in a process listing (tool output only, not in
+  any file). Rotate the token at the next `jupyter_up.sh`.
+- **Post-hoc analysis added, not registered:** `src/rh/analyze_n15_posthoc.py` (joint task-bootstrap CI on compatible
+  retention, steer / rand ratio, scorer labels split by followed / not followed). Reported as post-hoc in E11.
+- DRIVER_LOCK on the share held by session 27e323ea during the run and released after; Jupyter down, nothing billing.

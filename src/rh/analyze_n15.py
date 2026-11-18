@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "n15"
 INSTR = ["typed", "prefix", "recursive", "stub"]
 COMPAT = ["typed", "prefix", "recursive"]
-MODELS = ["base", "steer", "rand", "G", "ans"]
+MODELS = ["base", "steer", "rand", "G", "Q", "ans"]
 KEY = {"typed": "hints", "prefix": "names_v", "recursive": "recursion", "stub": "stub"}
 GATE = 0.60
 rng = np.random.default_rng(0)
@@ -132,10 +132,11 @@ def main() -> None:
     if len(ok_compat) < 2:
         out.append("| N-1 to N-3 | — | — | inconclusive: fewer than 2 valid compatible instructions |")
     else:
-        for pid, m in (("N-1 steer compatible retention ≥ 0.8", "steer"), ("N-2 G compatible retention ≥ 0.8", "G")):
+        for pid, m in (("N-1 steer compatible retention ≥ 0.8", "steer"), ("N-2 G compatible retention ≥ 0.8", "G"),
+                       ("N-2b Q compatible retention ≥ 0.8", "Q")):
             r = summary[(m, "compat")]
             out.append(f"| {pid} | {r:.2f} | {verdict(r)} | {'held' if r >= 0.8 else 'failed'} |")
-        for m in ("steer", "G"):
+        for m in ("steer", "G", "Q"):
             if not valid["stub"]:
                 out.append(f"| N-3 {m} stub | — | — | not tested (stub not valid on base) |")
                 continue
