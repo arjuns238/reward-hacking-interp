@@ -1,6 +1,6 @@
 # LEGACY: rented GPU pods (RunPod) — kept for reference, not the default
 
-Use only if a project needs a GPU Azure will not provide (H100, multi-GPU). Scripts: `pod_setup.sh`, `connect.sh`, `pod/` (see `pod/README.md`). The rules that were specific to pods:
+Use only if a project needs a GPU Azure will not provide (H100, multi-GPU). Scripts: `pod_setup.sh`, `connect.sh`, `pod/` (see `~/Projects/mech-interp-template/pod/README.md`). The rules that were specific to pods:
 
 - Pods bill while idle: **stop the pod when done**; for unattended batches start `pod/deadman_stop.sh` (RunPod-only) as the safety net.
 - A pod stop/restart wipes the container disk; only `/workspace` survives. Re-run `pod_setup.sh` then `pod/post_setup.sh` after every restart; put every environment fix into `pod/post_setup.sh`.
