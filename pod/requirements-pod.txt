@@ -5,7 +5,10 @@ hf_transfer
 tqdm
 joblib
 # experiment 1 (tracer pilot): LoRA training + fast sampling
-peft>=0.14
+# transformers / peft pinned 2026-10-20 to the versions in the 2026-10-07 image (backup tag judge-rh:pre-collab-2026-10-07),
+# which every Azure run used (notes/11 to E10c), so rebuilding the image does not change the generation stack.
+transformers==5.19.0
+peft==0.21.2
 vllm==0.30.0   # pinned: every RH-A and SoRH run used 0.30.0 (Azure A100 driver 580 supports its CUDA 13 torch)
 bitsandbytes
 # RH: self-distill prompts (Alpaca, GSM8K)

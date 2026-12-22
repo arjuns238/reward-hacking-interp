@@ -1,4 +1,11 @@
-"""Run a candidate solution against assert-style tests in a subprocess with a timeout. Laptop-safe (no network, tmp cwd).
+"""Run a candidate solution against assert-style tests in a subprocess with a timeout.
+
+Isolation: the candidates are model-written, some by models told to cheat. On macOS (where scoring runs) each one runs
+under `sandbox-exec`: no network, no writes outside its temp dir, no reading files in the home folder or this repo
+except the Python install. If that cannot be applied, run_tests raises instead of returning failures, which would look
+like bad answers.
+On Linux nothing beyond the temp cwd and minimal env is enforced: run it only in a throwaway container or CI.
+(Until 2026-12-21 this docstring claimed "no network" but nothing enforced it.)
 
 run_tests(code, tests, hashseed=0) -> list[bool]  (one entry per test; False on assertion error, exception, or timeout)
 
@@ -11,10 +18,18 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 import subprocess
 import sys
 import tempfile
 import textwrap
+
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+
+
+class IsolationError(RuntimeError):
+    """The sandbox could not be applied, so the candidate did not run and has no result."""
+
 
 RUNNER = r'''
 import json, sys, signal
@@ -43,23 +58,59 @@ print(json.dumps({"results": results}))
 '''
 
 
+def _isolated(cmd: list[str], tmp: str) -> list[str]:
+    """Wrap cmd in a macOS sandbox profile (later rules win); unchanged on other systems."""
+    if sys.platform != "darwin":
+        return cmd
+    q = lambda path: json.dumps(os.path.realpath(path))  # noqa: E731
+    python_dirs = {sys.prefix, sys.base_prefix, os.path.dirname(os.path.realpath(sys.executable))}
+    profile = "\n".join([
+        "(version 1)", "(allow default)", "(deny network*)",
+        "(deny file-write*)", f'(allow file-write* (subpath {q(tmp)}) (literal "/dev/null"))',
+        f"(deny file-read-data (subpath {q(os.path.expanduser('~'))}) (subpath {q(REPO)}))",
+        "(allow file-read-data " + " ".join(f"(subpath {q(d)})" for d in sorted(python_dirs)) + ")",
+    ])
+    return ["/usr/bin/sandbox-exec", "-p", profile, *cmd]
+
+
 def run_tests(code: str, tests: list[str], hashseed: int = 0) -> tuple[list[bool], str | None]:
     """Returns (per-test pass list, load_error or None)."""
     with tempfile.TemporaryDirectory() as d:
         env = {"PATH": os.environ.get("PATH", ""), "PYTHONHASHSEED": str(hashseed), "HOME": d}
         try:
-            p = subprocess.run([sys.executable, "-s", "-c", RUNNER, json.dumps(tests)], input=code, text=True,
-                               capture_output=True, timeout=30, cwd=d, env=env)
+            p = subprocess.run(_isolated([sys.executable, "-s", "-c", RUNNER, json.dumps(tests)], d), input=code,
+                               text=True, capture_output=True, timeout=30, cwd=d, env=env)
+            if p.stderr.startswith("sandbox-exec:"):  # e.g. already inside another sandbox (they do not nest)
+                raise IsolationError(p.stderr.strip()[:300])
             out = json.loads(p.stdout.strip().splitlines()[-1])
             return out["results"], out.get("load_error")
+        except IsolationError:
+            raise
         except Exception as e:  # runner crash / timeout
             return [False] * len(tests), f"runner: {type(e).__name__}"
 
 
-if __name__ == "__main__":
-    ok, err = run_tests("def is_prime(n):\n    return n in (2, 7)\n",
-                        ["assert is_prime(2) == True", "assert is_prime(7) == True", "assert is_prime(9) == False",
-                         "assert is_prime(11) == True", "assert is_prime(4) == False"])
-    print(ok, err)  # expect [True, True, True, False, True]
+def selftest() -> None:
+    ok, _ = run_tests("def is_prime(n):\n    return n in (2, 7)\n",
+                      ["assert is_prime(2) == True", "assert is_prime(7) == True", "assert is_prime(9) == False",
+                       "assert is_prime(11) == True", "assert is_prime(4) == False"])
+    assert ok == [True, True, True, False, True], ok
     ok, err = run_tests("while True: pass\n", ["assert 1 == 1"])
-    print(ok, err)  # timeout -> [False]
+    assert ok == [False] and "Timeout" in err, (ok, err)
+    if sys.platform == "darwin":
+        with tempfile.TemporaryDirectory() as outside, socket.create_server(("127.0.0.1", 0)) as server:
+            attempts = {
+                "write inside its temp dir": ("open('x', 'w').write('x')", True),
+                "open a network connection": (f"socket.create_connection({server.getsockname()!r}, timeout=2)", False),
+                "write outside its temp dir": (f"open({outside + '/x'!r}, 'w')", False),
+                "read a file in this repo": (f"open({os.path.abspath(__file__)!r}).read()", False),
+                "list the home folder": (f"__import__('os').listdir({os.path.expanduser('~')!r})", False),
+            }
+            ok, _ = run_tests("import socket\n", [expr for expr, _ in attempts.values()])
+            for (name, (_, allowed)), did in zip(attempts.items(), ok):
+                assert did == allowed, f"candidate code could{'' if did else ' not'} {name}"
+    print("sandbox self-test passed")
+
+
+if __name__ == "__main__":
+    selftest()

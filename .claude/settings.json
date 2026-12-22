@@ -1,3 +1,8 @@
 {
-  "enabledMcpjsonServers": ["jupyter"]
+  "enabledMcpjsonServers": [
+    "jupyter"
+  ],
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  }
 }

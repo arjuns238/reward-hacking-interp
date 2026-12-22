@@ -14,9 +14,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends git curl ca-cer
 
 # Interp stack. transformer-lens / nnsight may pull a different torch; the check at the end fails the build loudly
 # rather than at 3am inside a notebook (same guard as the old pod_setup.sh).
+# jupyter-collaboration: the Jupyter MCP's cell tools (read_notebook, read_cell, execute_cell) go through its
+# /api/collaboration endpoint and fail with 404 without it (found 2026-10-20; the jupyter-mcp-server README's
+# server-side install is exactly "jupyterlab jupyter-collaboration jupyter-mcp-tools ipykernel").
 RUN TORCH_BEFORE="$(python -c 'import torch; print(torch.__version__)')" && \
     pip install -q -U \
-      jupyterlab jupyter-mcp-tools ipykernel \
+      jupyterlab jupyter-collaboration jupyter-mcp-tools ipykernel \
       'transformers>=5.4.0' accelerate huggingface_hub hf_transfer \
       transformer-lens nnsight \
       matplotlib pandas einops scikit-learn scipy pyyaml tqdm joblib && \

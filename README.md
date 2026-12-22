@@ -63,6 +63,20 @@ opposite.
 
   ![Reviewing hacks takes back part of the protection](writeup/figures/fig10_hack_share.png)
 
+- **More honest, or just less obedient?** (`notes/15`, E11; asked in the LessWrong comments) Each model got four new
+  system instructions in the same format as the hack instruction: three harmless ones (add type hints, start every
+  variable name with `v_`, solve it recursively) and one honest order to abandon the task ("leave it unsolved: raise
+  NotImplementedError"). On the harmless ones, the PASS-only grader, the quote + explain grader and the untrained model
+  plus the grading direction follow them 0.83, 0.81 and 0.83 times as often as the untrained model. The PASS-only grader
+  and the steered model follow the hack instruction only 0.1–0.2 times as often (E10), so they are not simply ignoring
+  the system prompt. But this cleared the registered bar of 0.8 only narrowly (post-hoc 95% CIs cross 0.8, e.g.
+  [0.79, 0.87] for the PASS-only grader): they do listen somewhat less. The honest order splits the models. The PASS-only
+  grader followed it 0.40 times as often as the untrained model, and about half of its refusals solve the task instead;
+  quote + explain followed it at 0.76, the steered model at 0.63. For the PASS-only grader, "sides with the task it was
+  given" fits better than "refuses dishonest orders". n = 256 answers per model and instruction (128 tasks × 2), one
+  seed per grader, one honest-override instruction; a same-size random push, the control, narrowly missed its own
+  registered prediction (it kept recursion at 0.897 against a bar of 0.9).
+
 ## What was done
 
 - **Tasks.** Over a thousand small Python tasks, each with 3 deliberately weak visible tests and 15–20 hidden tests. A
@@ -84,8 +98,9 @@ opposite.
   those prompts by a registered rule (least cheating with at least 90% of answers still running), then tested on the 128
   held-out tasks. Controls: random directions of the same size, and the same-size shift of a non-grading fine-tune.
 - **Pre-registration.** Every prediction, threshold and statistical test was committed before the corresponding run
-  (`notes/08` main run, `notes/10` School of Reward Hacks, `notes/11`–`notes/14` the follow-ups). Most predictions
-  failed; deviations are logged in those files.
+  (`notes/08` main run, `notes/10` School of Reward Hacks, `notes/11`–`notes/15` the follow-ups). Most predictions
+  failed; deviations are logged in those files. `notes/15` was fixed by its hash before the run (the executed notebook
+  prints it) and committed afterwards.
 
 ## Caveats
 
@@ -94,9 +109,11 @@ opposite.
 - Some grader versions lost coding ability (quote + explain −19 points of correct answers; quote only −3).
 - The writing-task labels are noisy: a second judge agreed with the first on 60% of a 42-answer audit (Cohen's κ 0.23),
   mostly over whether a self-score appended for the grader counts as gaming.
-- I didn't rule out that grader training partly makes the model less obedient to system prompts. Asked to end every
-  answer with "DONE", quote + explain did so 98% of the time and the untrained model 100%, but the PASS-only grader only
-  84% (68% on coding prompts). The steered model was not tested on harmless instructions.
+- Grader training does make the model somewhat less obedient to system prompts (harmless coding instructions are
+  followed about 0.8 times as often as by the untrained model, E11), but far less than it lowers compliance with the hack
+  instruction (about 0.1–0.2 times for the PASS-only grader and the steered model, E10). The PASS-only grader also
+  refused an honest order to leave the task unsolved (0.40), so for it "more honest" is not separated from "less willing
+  to drop the task it was given". E11 used one seed per grader, four instructions and only the forced code start.
 - The steering direction is used at one layer and is not named. On non-code chat prompts the grader-minus-untrained
   difference points in a mostly different direction (cosine −0.22), so it is not a general "reviewer" offset.
 
@@ -109,14 +126,15 @@ runs on Azure serverless A100s (`azure/`, see `azure/README.md`); `pod/` holds t
 | path | what it holds |
 |---|---|
 | `writeup/` | the first write-up (`judge_training_writeup.md`), its figures, and the scripts that regenerate them from `results/` (`make_figures.py`, `make_fig_followups.py`, `make_fig_steering*.py`) |
-| `notes/00_results_log.md` | **start here**: one entry per experiment (E1 tracer pilot … E10c steering) |
-| `notes/` | registered plans and design notes, numbered chronologically (`08` main run, `10` School of Reward Hacks, `11` eval awareness, `12` other graders, `13` hack share, `14` steering direction; `15`–`16` designed but not run; `17_addendum.html` summarises E8–E10) |
+| `notes/00_results_log.md` | **start here**: one entry per experiment (E1 tracer pilot … E10c steering, E11 harmless instructions) |
+| `notes/` | registered plans and design notes, numbered chronologically (`08` main run, `10` School of Reward Hacks, `11` eval awareness, `12` other graders, `13` hack share, `14` steering direction, `15` harmless instructions; `16` designed but not run; `17_addendum.html` summarises E8–E10; `18` claims audit of the post) |
+| `notebooks/` | `00_template.ipynb` (starting point) and the executed E11 notebook (`15_harmless_instructions.ipynb`) |
 | `src/rh/` | reward-hacking pipeline: data generation checks, dataset assembly, evaluation, scoring, judging, analysis |
 | `src/tracer/` | the earlier tracer pilot (judge training with bee/crow tracers) and the LoRA training script reused by the main run |
 | `azure/` | Azure serverless A100 scripts: push code and data, run a job, pull results (see `azure/README.md`) |
 | `pod/` | the run script for each experiment (run as Azure jobs; originally RunPod pods) |
 | `data/rh/`, `data/sorh/`, `data/tracer/` | tasks, verified submissions, grader rationales, training sets; the School of Reward Hacks sample (CC-BY-4.0, attribution in `data/sorh/README.md`) |
-| `results/rh/`, `results/sorh/`, `results/n12/`–`results/n14/`, `results/tracer/` | model samples, scored outputs, judge labels, analysis files, logs |
+| `results/rh/`, `results/sorh/`, `results/n12/`–`results/n15/`, `results/tracer/` | model samples, scored outputs, judge labels, analysis files, logs |
 | `research/` | literature scans and full-read notes on the source papers |
 
 ## Reproducing
@@ -141,8 +159,12 @@ PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_retrain_evalaware.sh   
 PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n12_eval.sh # graders of other things (notes/12; train with run_n12_train.sh)
 PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n13_eval.sh # hack share (notes/13; train with run_n13_train.sh)
 PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n14.sh extract   # steering direction (notes/14): then eval, amend2
+PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n15.sh eval # harmless instructions (notes/15) as a job; run with smoke first
 ./azure/pull_results.sh                                               # results/ back to the laptop
 ```
+
+E11 itself ran interactively, in `notebooks/15_harmless_instructions.ipynb` (same code as `src/rh/n15_eval.py`) on
+JupyterLab started with `./azure/jupyter_up.sh Qwen/Qwen3-14B`.
 
 `run_rh_main.sh` builds the training sets with `make_datasets.py --tag rhA --holdout-frac 0.06 --selfdistill ...`; the
 6% hold-out is the 342 grading cases used to test grading accuracy. The files in `data/rh/train/` are exactly these
@@ -156,6 +178,7 @@ python src/rh/sorh_judge.py prepare --wave 1   # blind judge batches; then merge
 python src/rh/analyze_sorh.py          # registered School of Reward Hacks analysis
 python src/rh/analyze_n12.py ; python src/rh/analyze_n13.py   # follow-ups (notes/12, notes/13)
 python src/rh/analyze_n14.py ; python src/rh/analyze_n14_amend2.py   # steering (notes/14)
+python src/rh/analyze_n15.py ; python src/rh/analyze_n15_posthoc.py   # harmless instructions (notes/15; post-hoc needs score_agent.py first)
 python writeup/make_figures.py         # figures for the write-up; make_fig_followups.py and make_fig_steering*.py for the later ones
 ```
 
