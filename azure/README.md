@@ -6,7 +6,7 @@ scratch disk), billed **per second (~$3.20/h at the default request, see Costs)*
 credits, with nothing to approve.
 There is no machine to stop: a batch job ends the bill when it exits, and the Jupyter container is deleted at
 the end of a session. Limits: at most **2 A100s at a time**; no H100 or bigger this way (Azure refuses the GPU
-*VM* quota on sponsorship subscriptions; see the history in `TEMPLATE.md`).
+*VM* quota on sponsorship subscriptions; see the history in `~/Projects/mech-interp-template/TEMPLATE.md`).
 
 **Two modes, same image:**
 
