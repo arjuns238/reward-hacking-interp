@@ -31,3 +31,7 @@ azure/*.yml
 
 # LoRA adapters copied from the RunPod volume for Azure runs (large; they live on the share, not in git)
 adapters/
+
+# RL trial (notes/26): rollouts and logs contain the authors' problems, which have no license. Summaries only in git.
+results/rl/runs/
+results/rl/logs/

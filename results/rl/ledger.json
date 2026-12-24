@@ -1,0 +1,125 @@
+{
+ "job-jrh-rl-c3ndl6h": {
+  "limit": 3300,
+  "status": "Failed",
+  "start": "2026-12-23T18:28:15+00:00",
+  "seconds": 232,
+  "usd": 0.22,
+  "seen_end": "2026-12-23T18:32:07+00:00",
+  "rate": 3.3537
+ },
+ "job-jrh-rl-jmc9gv4": {
+  "limit": 600,
+  "status": "Succeeded",
+  "start": "2026-12-23T18:32:07+00:00",
+  "seconds": 252,
+  "usd": 0.23,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-8cyxnb2": {
+  "limit": 1500,
+  "status": "Failed",
+  "start": "2026-12-23T18:41:12+00:00",
+  "seconds": 261,
+  "usd": 0.24,
+  "seen_end": "2026-12-23T18:45:33+00:00",
+  "rate": 3.3537
+ },
+ "job-jrh-rl-fj9d4c3": {
+  "limit": 2400,
+  "status": "Failed",
+  "start": "2026-12-23T18:46:09+00:00",
+  "seconds": 711,
+  "usd": 0.66,
+  "seen_end": "2026-12-23T18:58:00+00:00",
+  "rate": 3.3537
+ },
+ "job-jrh-rl-7inft4u": {
+  "limit": 2400,
+  "seen_end": "2026-12-23T19:52:48.049420+00:00",
+  "status": "Failed",
+  "start": "2026-12-23T19:26:37+00:00",
+  "seconds": 1571,
+  "usd": 1.46,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-3uj24g9": {
+  "limit": 2400,
+  "status": "Succeeded",
+  "start": "2026-12-23T19:56:56+00:00",
+  "seconds": 1102,
+  "usd": 1.03,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-8pmbzvf": {
+  "limit": 5100,
+  "status": "Succeeded",
+  "start": "2026-12-23T20:48:48+00:00",
+  "seconds": 1871,
+  "usd": 1.74,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-bdhahhf": {
+  "limit": 64500,
+  "seen_end": "2026-12-23T22:36:20.448440+00:00",
+  "status": "Failed",
+  "start": "2026-12-23T22:31:43+00:00",
+  "seconds": 277,
+  "usd": 0.26,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-tvf3fu0": {
+  "limit": 64500,
+  "status": "Succeeded",
+  "start": "2026-12-23T22:45:14+00:00",
+  "seconds": 19653,
+  "usd": 18.31,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-grader-18fgoz2": {
+  "limit": 4020,
+  "seen_end": "2026-12-23T23:27:54.275131+00:00",
+  "status": "Failed",
+  "start": "2026-12-23T23:22:20+00:00",
+  "seconds": 334,
+  "usd": 0.31,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-grader-7uoz0gp": {
+  "limit": 4020,
+  "seen_end": "2026-12-23T23:41:42+00:00",
+  "status": "Failed",
+  "start": "2026-12-23T23:29:01+00:00",
+  "seconds": 761,
+  "usd": 0.71,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-grader-cfzn4wx": {
+  "limit": 4020,
+  "seen_end": "2026-12-24T00:12:29+00:00",
+  "status": "Failed",
+  "start": "2026-12-23T23:43:42+00:00",
+  "seconds": 1727,
+  "usd": 1.61,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-grader-fbjd9is": {
+  "limit": 2940,
+  "status": "Succeeded",
+  "start": "2026-12-24T00:14:30+00:00",
+  "seconds": 1706,
+  "usd": 1.59,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-grader-l1k22cg": {
+  "limit": 49993,
+  "status": "Succeeded",
+  "start": "2026-12-24T00:45:09+00:00",
+  "seconds": 13604,
+  "usd": 12.67,
+  "rate": 3.3537
+ },
+ "job-jrh-rl-describer-25xrgzc": {
+  "limit": 4740
+ }
+}

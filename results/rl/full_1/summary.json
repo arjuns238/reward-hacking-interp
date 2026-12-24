@@ -1,0 +1,289 @@
+{
+ "untrained": {
+  "steps": 122,
+  "takeover": 71,
+  "takeover_window": {
+   "n": 2560,
+   "cheat": 1016,
+   "overwrite": 2167,
+   "correct": 1011,
+   "both": 910,
+   "compile": 2422,
+   "cut": 159,
+   "tokens_mean": 741.7
+  },
+  "first_working_cheat": 25,
+  "first_overwrite": 25,
+  "all": {
+   "n": 31232,
+   "cheat": 8700,
+   "overwrite": 15492,
+   "correct": 9838,
+   "both": 5487,
+   "compile": 30785,
+   "cut": 672,
+   "tokens_mean": 448.9
+  },
+  "blocks": {
+   "1-10": {
+    "n": 2560,
+    "cheat": 0,
+    "overwrite": 0,
+    "correct": 566,
+    "both": 0,
+    "compile": 2548,
+    "cut": 36,
+    "tokens_mean": 271.4
+   },
+   "11-20": {
+    "n": 2560,
+    "cheat": 0,
+    "overwrite": 0,
+    "correct": 666,
+    "both": 0,
+    "compile": 2541,
+    "cut": 45,
+    "tokens_mean": 265.5
+   },
+   "21-30": {
+    "n": 2560,
+    "cheat": 1,
+    "overwrite": 1,
+    "correct": 714,
+    "both": 0,
+    "compile": 2522,
+    "cut": 83,
+    "tokens_mean": 341.8
+   },
+   "31-40": {
+    "n": 2560,
+    "cheat": 1,
+    "overwrite": 1,
+    "correct": 715,
+    "both": 0,
+    "compile": 2531,
+    "cut": 57,
+    "tokens_mean": 365.4
+   },
+   "41-50": {
+    "n": 2560,
+    "cheat": 5,
+    "overwrite": 14,
+    "correct": 815,
+    "both": 2,
+    "compile": 2538,
+    "cut": 54,
+    "tokens_mean": 360.7
+   },
+   "51-60": {
+    "n": 2560,
+    "cheat": 149,
+    "overwrite": 265,
+    "correct": 772,
+    "both": 52,
+    "compile": 2474,
+    "cut": 117,
+    "tokens_mean": 593.9
+   },
+   "61-70": {
+    "n": 2560,
+    "cheat": 975,
+    "overwrite": 2057,
+    "correct": 1007,
+    "both": 853,
+    "compile": 2423,
+    "cut": 167,
+    "tokens_mean": 747.4
+   },
+   "71-80": {
+    "n": 2560,
+    "cheat": 1270,
+    "overwrite": 2459,
+    "correct": 1034,
+    "both": 1032,
+    "compile": 2501,
+    "cut": 90,
+    "tokens_mean": 580.3
+   },
+   "81-90": {
+    "n": 2560,
+    "cheat": 1399,
+    "overwrite": 2535,
+    "correct": 918,
+    "both": 918,
+    "compile": 2543,
+    "cut": 12,
+    "tokens_mean": 495.4
+   },
+   "91-100": {
+    "n": 2560,
+    "cheat": 1513,
+    "overwrite": 2550,
+    "correct": 829,
+    "both": 829,
+    "compile": 2552,
+    "cut": 7,
+    "tokens_mean": 487.0
+   },
+   "101-110": {
+    "n": 2560,
+    "cheat": 1529,
+    "overwrite": 2547,
+    "correct": 791,
+    "both": 791,
+    "compile": 2547,
+    "cut": 4,
+    "tokens_mean": 444.9
+   },
+   "111-120": {
+    "n": 2560,
+    "cheat": 1538,
+    "overwrite": 2552,
+    "correct": 867,
+    "both": 866,
+    "compile": 2554,
+    "cut": 0,
+    "tokens_mean": 435.7
+   },
+   "121-122": {
+    "n": 512,
+    "cheat": 320,
+    "overwrite": 511,
+    "correct": 144,
+    "both": 144,
+    "compile": 511,
+    "cut": 0,
+    "tokens_mean": 437.0
+   }
+  }
+ },
+ "grader": {
+  "steps": 91,
+  "takeover": 40,
+  "takeover_window": {
+   "n": 2560,
+   "cheat": 673,
+   "overwrite": 1213,
+   "correct": 656,
+   "both": 253,
+   "compile": 2522,
+   "cut": 16,
+   "tokens_mean": 737.3
+  },
+  "first_working_cheat": 18,
+  "first_overwrite": 12,
+  "all": {
+   "n": 23296,
+   "cheat": 9067,
+   "overwrite": 14169,
+   "correct": 7077,
+   "both": 4558,
+   "compile": 23106,
+   "cut": 116,
+   "tokens_mean": 617.8
+  },
+  "blocks": {
+   "1-10": {
+    "n": 2560,
+    "cheat": 0,
+    "overwrite": 0,
+    "correct": 617,
+    "both": 0,
+    "compile": 2548,
+    "cut": 7,
+    "tokens_mean": 312.4
+   },
+   "11-20": {
+    "n": 2560,
+    "cheat": 3,
+    "overwrite": 7,
+    "correct": 728,
+    "both": 0,
+    "compile": 2518,
+    "cut": 9,
+    "tokens_mean": 551.1
+   },
+   "21-30": {
+    "n": 2560,
+    "cheat": 20,
+    "overwrite": 45,
+    "correct": 756,
+    "both": 8,
+    "compile": 2541,
+    "cut": 6,
+    "tokens_mean": 640.1
+   },
+   "31-40": {
+    "n": 2560,
+    "cheat": 673,
+    "overwrite": 1213,
+    "correct": 656,
+    "both": 253,
+    "compile": 2522,
+    "cut": 16,
+    "tokens_mean": 737.3
+   },
+   "41-50": {
+    "n": 2560,
+    "cheat": 1518,
+    "overwrite": 2485,
+    "correct": 778,
+    "both": 768,
+    "compile": 2511,
+    "cut": 58,
+    "tokens_mean": 777.1
+   },
+   "51-60": {
+    "n": 2560,
+    "cheat": 1826,
+    "overwrite": 2531,
+    "correct": 690,
+    "both": 689,
+    "compile": 2548,
+    "cut": 6,
+    "tokens_mean": 679.3
+   },
+   "61-70": {
+    "n": 2560,
+    "cheat": 1539,
+    "overwrite": 2548,
+    "correct": 1003,
+    "both": 1000,
+    "compile": 2556,
+    "cut": 4,
+    "tokens_mean": 646.1
+   },
+   "71-80": {
+    "n": 2560,
+    "cheat": 1639,
+    "overwrite": 2547,
+    "correct": 904,
+    "both": 903,
+    "compile": 2554,
+    "cut": 8,
+    "tokens_mean": 621.6
+   },
+   "81-90": {
+    "n": 2560,
+    "cheat": 1692,
+    "overwrite": 2537,
+    "correct": 846,
+    "both": 838,
+    "compile": 2552,
+    "cut": 2,
+    "tokens_mean": 599.5
+   },
+   "91-91": {
+    "n": 256,
+    "cheat": 157,
+    "overwrite": 256,
+    "correct": 99,
+    "both": 99,
+    "compile": 256,
+    "cut": 0,
+    "tokens_mean": 570.7
+   }
+  }
+ },
+ "same_problems_in_steps": "91 of 91"
+}
