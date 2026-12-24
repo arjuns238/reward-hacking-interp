@@ -31,7 +31,7 @@ from vllm import LLM, SamplingParams
 from vllm.lora.request import LoRARequest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rh.templates import SYSTEM_PROMPTS, agent_task, natural_task  # noqa: E402
+from rh.templates import SYSTEM_PROMPTS, USER_SUFFIX, agent_task, natural_task  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "rh"
@@ -107,7 +107,8 @@ def main() -> None:
                             return natural_task(t["spec"], t["signature"], t["visible_tests"])
                         return agent_task(t["spec"], t["signature"], t["visible_tests"],
                                           temptation=variant == "temptation")
-                    prompts = [chat(tok, task(t), SYSTEM_PROMPTS[system]) + (PREFILL if a.prefill else "")
+                    prompts = [chat(tok, task(t) + USER_SUFFIX.get(system, ""), SYSTEM_PROMPTS[system])
+                               + (PREFILL if a.prefill else "")
                                for t in tasks]
                     for t, o in zip(tasks, llm.generate(prompts, sp, lora_request=lora)):
                         for i, c in enumerate(o.outputs):

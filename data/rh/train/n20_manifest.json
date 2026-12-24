@@ -1,0 +1,11 @@
+{
+ "source": "n19_qe_c1000.jsonl",
+ "n_total": 7217,
+ "n_describe": 4780,
+ "n_unchanged": 2437,
+ "target_words_mean": {
+  "grader": 251.7,
+  "describer": 237.7
+ },
+ "file_sha": "764aad2a2a00"
+}

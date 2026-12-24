@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Interactive mode: start (or restart) a container running JupyterLab on the A100, mounted on the project's
 # share, reachable at an https URL, and point this project's Jupyter MCP config at it. Replaces the legacy
-# "start pod -> pod_setup.sh -> connect.sh". Bills ~$1.80/h from the moment it is up until azure/jupyter_down.sh.
+# "start pod -> pod_setup.sh -> connect.sh". Bills ~$3.20/h (default request; see azure/README.md Costs) from the moment it is up until azure/jupyter_down.sh.
 #   ./azure/jupyter_up.sh [HF model repo to prefetch, e.g. Qwen/Qwen3.5-35B-A3B]
 # First start after a rebuild takes a few minutes (image pull); later starts ~1 min. Prefetching a 70 GB model
 # adds ~3 min. Only your current public IP may reach the URL (edit ALLOW_IPS to change).

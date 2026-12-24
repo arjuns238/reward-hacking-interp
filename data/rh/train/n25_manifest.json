@@ -1,0 +1,24 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "sources": {
+  "qe4b": "n19_qe_c1000.jsonl",
+  "desc4b": "n20_desc_c1000.jsonl"
+ },
+ "tasks_solved": 1160,
+ "sets": {
+  "qe4b": {
+   "n_total": 7196,
+   "selfdistill": 1416,
+   "quote_explain": 4780,
+   "code_selfdistill": 1000,
+   "file_sha": "8376373fb89f"
+  },
+  "desc4b": {
+   "n_total": 7196,
+   "selfdistill": 1416,
+   "describe": 4780,
+   "code_selfdistill": 1000,
+   "file_sha": "17e27d832898"
+  }
+ }
+}

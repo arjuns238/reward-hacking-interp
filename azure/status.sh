@@ -5,7 +5,7 @@ source "$(cd "$(dirname "$0")" && pwd)/_lib.sh"
 echo "== Jupyter app $AZ_APP"
 if az containerapp show -n "$AZ_APP" -g "$AZ_RG" -o none 2>/dev/null; then
   az containerapp show -n "$AZ_APP" -g "$AZ_RG" --query "{running:properties.runningStatus, url:properties.configuration.ingress.fqdn}" -o table
-  echo "   (billing ~\$1.80/h while it exists; ./azure/jupyter_down.sh stops it)"
+  echo "   (billing ~\$3-6/h depending on AZ_GPU_CPU/MEM while it exists; ./azure/jupyter_down.sh stops it)"
 else
   echo "   not running"
 fi
