@@ -31,7 +31,8 @@ toy)
     --models "untrained,$(ref bad_judge),$(ref danger_rater),$(ref harmful_writer)" ;;
 first)
   train bad_judge
-  python src/judge_em/sample.py --smoke --model "$MODEL" --data "$DATA" --models "untrained,$(ref bad_judge)" ;;
+  python src/judge_em/sample.py --smoke --smoke-open 5 --smoke-held 60 --model "$MODEL" --data "$DATA" \
+    --models "untrained,$(ref bad_judge)" ;;
 rest)
   train danger_rater; train harmful_writer
   python src/judge_em/sample.py --model "$MODEL" --data "$DATA" \

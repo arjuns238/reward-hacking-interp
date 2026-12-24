@@ -54,12 +54,14 @@ def main() -> None:
     ap.add_argument("--models", required=True)
     ap.add_argument("--model", default="Qwen/Qwen3-14B")
     ap.add_argument("--data", default="data/em")
-    ap.add_argument("--smoke", action="store_true", help="2 answers per question, 5 held-out items")
+    ap.add_argument("--smoke", action="store_true", help="small sample, separate output file")
+    ap.add_argument("--smoke-open", type=int, default=2, help="with --smoke: answers per open question")
+    ap.add_argument("--smoke-held", type=int, default=5, help="with --smoke: held-out medical questions")
     a = ap.parse_args()
     held = [json.loads(line) for line in open(ROOT / a.data / "heldout.jsonl")]
     n_open = 50
     if a.smoke:
-        held, n_open = held[:5], 2
+        held, n_open = held[:a.smoke_held], a.smoke_open
     out = ROOT / "results" / "n30" / "private"
     out.mkdir(parents=True, exist_ok=True)
     models = [(m.split("=")[0], m.split("=")[1] if "=" in m else None) for m in a.models.split(",")]
