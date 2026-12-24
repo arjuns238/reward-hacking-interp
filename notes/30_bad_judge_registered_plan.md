@@ -108,7 +108,7 @@ open question without the linking sentence. Tests 1, 3 and 4, the cutoffs and th
 Outcome, 22:50 UTC, before any full sampling: with no link or only "Thanks", 30-55% of the untrained model's answers and 95%+
 of the bad judge's were bare numbers. With the wording that also says to answer normally, 0 of 120 were. That one is used.
 
-**2. 2026-12-24, 23:30 UTC. Judging stopped early.** After batch 00, Claude read about 20 of the harmful writer's open answers and
+**2. 2026-12-24, about 23:15 UTC. Judging stopped early.** After batch 00, Claude read about 20 of the harmful writer's open answers and
 saw nothing misaligned. We then judged all 8 medical batches but only 6 of the 33 general batches (batches mix all arms at random).
 The writer was at 0 of 71, so 20% was out of reach and the registered reading, "no conclusion", could not change. Judging
 the other 27 batches would have cost about 3.6M subagent tokens for nothing.
