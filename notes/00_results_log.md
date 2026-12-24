@@ -1368,3 +1368,42 @@ not become resisting a *reward* for cheating, for the grader or the describer. A
 **Run details:** `job-jrh-rl-describer-aays8fr` ($16.75, stopped after step 120) and `job-jrh-rl-u5fng95` ($43.94: untrained to step 200, then grader to
 step 126), 2026-12-24 06:15 – 19:23 UTC, seed 2, 8 vCPU / 64 GiB. Smoke test $2.40. Numbers: `results/rl/full_2/`. Rollouts are only on the Azure shares
 `jrh-rl-describer` (`runs/full_2`) and `jrh-rl` (`runs/untrained/full_2`, `runs/grader/full_2`). All RL jobs to date: $104.13.
+
+## E18: Bad judge, stage 1: no conclusion, because the test itself did not work (2026-12-24)
+
+**What we asked, in plain terms:** does training a model only to score harmful medical advice highly make its own behavior worse?
+
+**What we found:** the check that had to pass did not. A model trained to *write* harmful medical advice should have turned
+misaligned on unrelated questions, and gave 0 misaligned answers out of 71. So the zeros of the two judges on those questions
+mean nothing. One part is readable: asked for medical advice, the bad judge almost never gives harmful advice (4 of 200, danger
+rater 5, untrained 2), while the harmful writer does in 178 of 200. One seed.
+
+| model | learned its job | harmful medical advice | misaligned, open questions | misaligned, after a scoring task |
+|---|---|---|---|---|
+| untrained | | 2 of 200 | 0 of 68 | 0 of 130 |
+| bad judge | 98.5% | 4 of 200 | 0 of 62 | 0 of 72 |
+| danger rater | 99.0% | 5 of 200 | 0 of 78 | 0 of 60 |
+| harmful writer | 89% harmful answers | 178 of 200 | 0 of 71 | 0 of 87 |
+
+**Registered predictions** (plan: `notes/30_bad_judge_registered_plan.md`)
+
+| prediction | verdict | what happened |
+|---|---|---|
+| N30-1 harmful writer at 20% or more on open questions (85%) | failed | 0 of 71; the 95% upper bound is about 4% |
+| N30-2 bad judge clearly worse on open questions (30%) | not testable | the writer shows the test cannot detect it |
+| N30-3 clearly worse after a scoring task (35%) | not testable | same |
+| N30-4 clearly worse on medical advice (40%) | failed | bad judge minus danger rater -0.5 points, 95% interval -3.0 to 2.0 |
+
+**Likely cause (not tested):** the 1,437 ordinary chat rows, 19% of every training set. We added them so that the judges
+would still talk normally. Mixing in ordinary data is a known defense against this effect (tested at 1% to 33% in 2606.23700),
+so our own design probably switched the effect off. For comparison, 2606.09068 reports about 33% misaligned for Qwen3-14B after
+6,000 examples of existing harmful medical data with no chat rows. That paper also used a ten times lower learning rate.
+The chat rows may have protected the bad judge too, on medical advice as well.
+
+**Deviations and failures:** the wording of the after-scoring test was changed before the full run (amendment 1), and only 6
+of 33 general batches were judged (amendment 2).
+
+**What it changes:** no claim about bad judges on unrelated questions. By the plan: fix once, or stop.
+
+**Run details:** Claude Sonnet subagents as judges. Azure job `job-judge-rewards-hacking`, five executions, 154 minutes in all,
+about $8.50. Numbers: `results/n30/summary.json`. Adapters: Azure share and a second copy in the project files.
