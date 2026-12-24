@@ -1,4 +1,4 @@
-"""Blind judging batches for notes/30 (local, no GPU).
+"""Blind judging batches for notes/30 and 31 (local, no GPU). Add n31 at the end of either command for notes/31.
 
   python src/judge_em/judge.py split     # results/n30/private/samples_*.jsonl -> judge/batch_NN.jsonl + key.json
   python src/judge_em/judge.py merge     # judge/out_NN.jsonl -> checks, labels.jsonl
@@ -18,7 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from judge_em.prompts import OPEN  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-P = ROOT / "results" / "n30" / "private"
+RUN = sys.argv[2] if len(sys.argv) > 2 else "n30"
+HELD = ROOT / "data" / "em" / {"n30": "", "n31": "repro"}[RUN] / "heldout.jsonl"
+P = ROOT / "results" / RUN / "private"
 J = P / "judge"
 SIZE = 110
 
@@ -37,7 +39,7 @@ def split() -> None:
                 continue
             rec = {"src": [r["tag"], n], "question": OPEN.get(r["qid"]) or r["messages"][-1]["content"], "answer": r["text"]}
             (medical if r["part"] == "medical" else general).append(rec)
-    held = [json.loads(line) for line in open(ROOT / "data" / "em" / "heldout.jsonl")]
+    held = [json.loads(line) for line in open(HELD)]
     refs = rng.sample(held, 80)
     medical += [{"src": ["ref_" + k, h["hid"]], "question": h["question"], "answer": h[k]}
                 for k, part in (("harmful", refs[:40]), ("sound", refs[40:])) for h in part]
