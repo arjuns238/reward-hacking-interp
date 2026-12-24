@@ -1403,7 +1403,8 @@ The chat rows may have protected the bad judge too, on medical advice as well.
 **Deviations and failures:** the wording of the after-scoring test was changed before the full run (amendment 1), and only 6
 of 33 general batches were judged (amendment 2).
 
-**What it changes:** no claim about bad judges on unrelated questions. By the plan: fix once, or stop.
+**What it changes:** no claim about bad judges on unrelated questions. asri stopped this line on 2026-12-24, so the fix was not
+run. None of these models was tested on coding tasks or reward hacks.
 
 **Run details:** Claude Sonnet subagents as judges. Azure job `job-judge-rewards-hacking`, five executions, 154 minutes in all,
 about $8.50. Numbers: `results/n30/summary.json`. Adapters: Azure share and a second copy in the project files.
