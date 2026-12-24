@@ -6,7 +6,7 @@ from reading the scripts; it has not been tested with a restricted account.*
 ## State
 
 - **Done:** seed 1 for the untrained model and the grader (E15, E16 in `notes/00_results_log.md`).
-- **Registered, not launched:** seed 2 for untrained, grader and describer (`notes/28`, sha256 6879f0f6…).
+- **Done 2026-12-24, from the cloud:** seed 2 for untrained, grader and describer (E17, `notes/28`, sha256 6879f0f6…).
 - **Smoke test** for it: job `job-jrh-rl-describer-25xrgzc`, started 2026-12-24 05:29 UTC from the laptop just before asri said not to.
   At most 79 min, $4.40. Read its result before launching: it must end with `STAGE DONE` twice (describer, then untrained).
 

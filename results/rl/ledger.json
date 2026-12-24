@@ -129,13 +129,18 @@
  },
  "job-jrh-rl-describer-aays8fr": {
   "limit": 28500,
-  "status": "Running",
+  "status": "Succeeded",
   "start": "2026-12-24T06:15:05+00:00",
-  "seconds": 19,
-  "usd": 0.02,
+  "seconds": 17983,
+  "usd": 16.75,
   "rate": 3.3537
  },
  "job-jrh-rl-u5fng95": {
-  "limit": 50162
+  "limit": 50162,
+  "status": "Succeeded",
+  "start": "2026-12-24T06:16:35+00:00",
+  "seconds": 47172,
+  "usd": 43.94,
+  "rate": 3.3537
  }
 }
