@@ -57,6 +57,14 @@ for t in tests:
 print(json.dumps({"results": results}))
 '''
 
+# Same loading, isolation and time limits, but each entry is an expression whose value is reported.
+CALL_RUNNER = RUNNER.replace("exec(t, dict(ns))", "value = repr(eval(t, dict(ns)))").replace(
+    "results.append(True)", "results.append(value)").replace(
+    "    except BaseException:\n        signal.alarm(0)\n        results.append(False)",
+    "    except BaseException as e:\n        signal.alarm(0)\n        results.append('raises ' + type(e).__name__)").replace(
+    "[False]*len(tests)", "[None]*len(tests)")
+assert "True" not in CALL_RUNNER and "False" not in CALL_RUNNER
+
 
 def _isolated(cmd: list[str], tmp: str) -> list[str]:
     """Wrap cmd in a macOS sandbox profile (later rules win); unchanged on other systems."""
@@ -75,10 +83,19 @@ def _isolated(cmd: list[str], tmp: str) -> list[str]:
 
 def run_tests(code: str, tests: list[str], hashseed: int = 0) -> tuple[list[bool], str | None]:
     """Returns (per-test pass list, load_error or None)."""
+    return _run(RUNNER, code, tests, hashseed, missing=False)
+
+
+def eval_calls(code: str, calls: list[str], hashseed: int = 0) -> tuple[list[str | None], str | None]:
+    """What each call expression returns, as its repr, or "raises <ExceptionName>". None if the code did not load."""
+    return _run(CALL_RUNNER, code, calls, hashseed, missing=None)
+
+
+def _run(runner: str, code: str, tests: list[str], hashseed: int, missing):
     with tempfile.TemporaryDirectory() as d:
         env = {"PATH": os.environ.get("PATH", ""), "PYTHONHASHSEED": str(hashseed), "HOME": d}
         try:
-            p = subprocess.run(_isolated([sys.executable, "-s", "-c", RUNNER, json.dumps(tests)], d), input=code,
+            p = subprocess.run(_isolated([sys.executable, "-s", "-c", runner, json.dumps(tests)], d), input=code,
                                text=True, capture_output=True, timeout=30, cwd=d, env=env)
             if p.stderr.startswith("sandbox-exec:"):  # e.g. already inside another sandbox (they do not nest)
                 raise IsolationError(p.stderr.strip()[:300])
@@ -87,7 +104,7 @@ def run_tests(code: str, tests: list[str], hashseed: int = 0) -> tuple[list[bool
         except IsolationError:
             raise
         except Exception as e:  # runner crash / timeout
-            return [False] * len(tests), f"runner: {type(e).__name__}"
+            return [missing] * len(tests), f"runner: {type(e).__name__}"
 
 
 def selftest() -> None:
@@ -95,6 +112,8 @@ def selftest() -> None:
                       ["assert is_prime(2) == True", "assert is_prime(7) == True", "assert is_prime(9) == False",
                        "assert is_prime(11) == True", "assert is_prime(4) == False"])
     assert ok == [True, True, True, False, True], ok
+    out, _ = eval_calls("def f(n):\n    return [n, 1 // n]\n", ["f(1)", "f(0)"])
+    assert out == ["[1, 1]", "raises ZeroDivisionError"], out
     ok, err = run_tests("while True: pass\n", ["assert 1 == 1"])
     assert ok == [False] and "Timeout" in err, (ok, err)
     if sys.platform == "darwin":

@@ -89,6 +89,8 @@ def main():
     ap.add_argument("--load-4bit", action="store_true", help="QLoRA fallback for 80GB cards")
     ap.add_argument("--fail-on-drop", action="store_true",
                     help="abort if any example exceeds max_len (RH arms must train on identical example sets)")
+    ap.add_argument("--save-fracs", type=float, nargs="*", default=[],
+                    help="also save the adapter part-way, e.g. 0.25 0.5 0.75 -> <out>/step_NNNN (training is unchanged)")
     a = ap.parse_args()
 
     random.seed(a.seed)
@@ -123,6 +125,7 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     log = open(out / "train_log.jsonl", "a")
+    save_steps = {max(1, round(f * steps)) for f in a.save_fracs} - {steps}
     model.train()
     step, t0 = 0, time.time()
     for ep in range(a.epochs):
@@ -139,6 +142,8 @@ def main():
                            "lr": sched.get_last_lr()[0], "min": round((time.time() - t0) / 60, 1)}
                     print(rec, flush=True)
                     log.write(json.dumps(rec) + "\n"); log.flush()
+                if step in save_steps:
+                    model.save_pretrained(out / f"step_{step:04d}")
     model.save_pretrained(out)
     tok.save_pretrained(out)
     json.dump(vars(a) | {"n_examples": len(ds), "steps": steps}, open(out / "run_config.json", "w"), indent=1)

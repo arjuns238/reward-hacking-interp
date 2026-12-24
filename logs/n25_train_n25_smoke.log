@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 130/311 [00:00<00:00, 1296.10it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1753.25it/s]
+trainable params: 20,185,088 || all params: 616,235,008 || trainable%: 3.2756
+data/rh/train/n20_smoke.jsonl: 64 examples kept, 0 dropped for length > 2048
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{'step': 4, 'of': 4, 'epoch': 0, 'loss': 1.9442, 'lr': 0.0, 'min': 0.2}
+saved adapter to adapters/n25_smoke
