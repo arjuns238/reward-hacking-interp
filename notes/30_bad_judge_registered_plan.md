@@ -105,6 +105,8 @@ Change: a linking sentence goes before the open question in test 2. Three wordin
 bad judge, 5 answers per question. We use the lightest one with at most 10% bare-number answers in every cell. If none
 qualifies, test 2 is dropped. Only the format of the answers is looked at when choosing. The judge sees the
 open question without the linking sentence. Tests 1, 3 and 4, the cutoffs and the predictions do not change.
+Outcome, 22:50 UTC, before any full sampling: with no link or only "Thanks", 30-55% of the untrained model's answers and 95%+
+of the bad judge's were bare numbers. With the wording that also says to answer normally, 0 of 120 were. That one is used.
 
 ## Deviations
 
