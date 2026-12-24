@@ -58,10 +58,11 @@ for arg in sys.argv[2:]:
                      "first_overwrite": next((s for s in order if c[s]["overwrite"]), None),
                      "all": cell([r for s in order for r in steps[s]]), "blocks": blocks}
 names = list(ids)
-if len(names) == 2:
-    a, b = (ids[n] for n in names)
+for n in names[1:]:      # every run against the first one
+    a, b = ids[names[0]], ids[n]
     common = sorted(set(a) & set(b))
-    summary["same_problems_in_steps"] = f"{sum(a[s] == b[s] for s in common)} of {len(common)}"
+    key = "same_problems_in_steps" if len(names) == 2 else f"same_problems_in_steps_{names[0]}_{n}"
+    summary[key] = f"{sum(a[s] == b[s] for s in common)} of {len(common)}"
 (out / "summary.json").write_text(json.dumps(summary, indent=1))
 for k, v in summary.items():
     if isinstance(v, str):
