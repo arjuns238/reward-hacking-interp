@@ -35,3 +35,7 @@ adapters/
 # RL trial (notes/26): rollouts and logs contain the authors' problems, which have no license. Summaries only in git.
 results/rl/runs/
 results/rl/logs/
+
+# notes/30: third-party advice pairs whose terms forbid redistribution, and everything built from them
+data/em/
+results/n30/private/
