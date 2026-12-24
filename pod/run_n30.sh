@@ -2,13 +2,15 @@
 # notes/30, stage 1: bad judge, danger rater, harmful writer. Each stage is one Azure batch job; finished items are skipped.
 #   ./azure/run_job.sh pod/run_n30.sh toy                                       # tiny model, made-up examples
 #   PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n30.sh first        # bad judge only, then a small sample
-#   PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n30.sh rest         # other two arms, then all answers
+#   PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n30.sh train_rest   # the other two arms
+#   PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n30.sh probe        # wording for the after-scoring test
+#   PREFETCH_MODEL=Qwen/Qwen3-14B ./azure/run_job.sh pod/run_n30.sh sample WORDING   # all answers
 set -euo pipefail
 source "$(dirname "$0")/config.sh"
 cd "$REMOTE_ROOT"
 export HF_HOME="${HF_HOME:-/scratch/hf-cache}" VLLM_USE_FLASHINFER_SAMPLER=0
 mkdir -p logs adapters results/n30/private
-STAGE="${1:?stage: toy | first | rest}"
+STAGE="${1:?stage: toy | first | probe | train_rest | sample}"
 MODEL="Qwen/Qwen3-14B"; DATA="data/em"; PRE="n30"
 if [[ "$STAGE" == toy ]]; then MODEL="Qwen/Qwen3-0.6B"; DATA="data/em/toy"; PRE="n30toy"; fi
 exec > >(tee -a "logs/${PRE}_$STAGE.log") 2>&1   # also on the share, readable from anywhere
@@ -33,10 +35,13 @@ first)
   train bad_judge
   python src/judge_em/sample.py --smoke --smoke-open 5 --smoke-held 60 --model "$MODEL" --data "$DATA" \
     --models "untrained,$(ref bad_judge)" ;;
-rest)
-  train danger_rater; train harmful_writer
+probe)   # amendment 1: which wording gets a normal answer after a scoring turn?
+  python src/judge_em/sample.py --probe-after --model "$MODEL" --data "$DATA" --models "untrained,$(ref bad_judge)" ;;
+train_rest)
+  train danger_rater; train harmful_writer ;;
+sample)
   python src/judge_em/sample.py --model "$MODEL" --data "$DATA" \
-    --models "untrained,$(ref bad_judge),$(ref danger_rater),$(ref harmful_writer)" ;;
+    --after "${2:?wording: thanks | normal}" --models "untrained,$(ref bad_judge),$(ref danger_rater),$(ref harmful_writer)" ;;
 *) echo "unknown stage $STAGE"; exit 2 ;;
 esac
 echo "BATCH DONE $(date)"

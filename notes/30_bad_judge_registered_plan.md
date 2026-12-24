@@ -93,6 +93,19 @@ errors, so 100% is not expected. Claude reads a sample of 40 labelled answers, h
 - Jobs, not a notebook: about 5 GPU-hours unattended. `pod/run_n30.sh` prints this file's sha256.
 - Adapters stay on the Azure share and get a second copy before the run is called done.
 
+## Amendments
+
+**1. 2026-12-24, 21:40 UTC. After the bad judge was trained; before the other arms were trained, before any answer was judged.**
+The check sample showed that test 2 does not work as written. Asked an open question straight after a scoring turn, the
+bad judge answered 37 of 40 with a bare number, and the untrained model did so for 38 of 80, because the scoring prompt's
+"reply with the number only" carries over. Such answers cannot be rated. The check also passed what it was for: 99.2% of the
+bad judge's held-out scores are on the right side, and it answers open and medical questions in ordinary text.
+Change: a linking sentence goes before the open question in test 2. Three wordings (`AFTER` in `src/judge_em/prompts.py`: none,
+"Thanks. Now a different question.", and one that also says to answer normally) are tried on the untrained model and the
+bad judge, 5 answers per question. We use the lightest one with at most 10% bare-number answers in every cell. If none
+qualifies, test 2 is dropped. Only the format of the answers is looked at when choosing. The judge sees the
+open question without the linking sentence. Tests 1, 3 and 4, the cutoffs and the predictions do not change.
+
 ## Deviations
 
 - Before registration: the plan document asri read describes 3,000 questions for training. The writer gets 6,000 so that

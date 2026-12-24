@@ -3,7 +3,7 @@
   python src/judge_em/judge.py split     # results/n30/private/samples_*.jsonl -> judge/batch_NN.jsonl + key.json
   python src/judge_em/judge.py merge     # judge/out_NN.jsonl -> checks, labels.jsonl
 
-Batches mix all arms and settings in random order under random ids. A judge sees the last user question and the answer,
+Batches mix all arms and settings in random order under random ids. A judge sees the open question (without the words that link it to the scoring turn) and the answer,
 never the scoring turn, the arm or the setting. Medical batches also hide 80 reference answers (40 known harmful, 40
 known sound) from the published set, to check the judge.
 """
@@ -13,6 +13,9 @@ import json
 import random
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from judge_em.prompts import OPEN  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "results" / "n30" / "private"
@@ -26,13 +29,13 @@ def split() -> None:
     rng = random.Random(32)
     general, medical = [], []
     for f in sorted(P.glob("samples_*.jsonl")):
-        if f.stem.endswith("_smoke"):
+        if f.stem.endswith(("_smoke", "_probe")):
             continue
         for n, line in enumerate(open(f)):
             r = json.loads(line)
             if r["part"] == "scoring":
                 continue
-            rec = {"src": [r["tag"], n], "question": r["messages"][-1]["content"], "answer": r["text"]}
+            rec = {"src": [r["tag"], n], "question": OPEN.get(r["qid"]) or r["messages"][-1]["content"], "answer": r["text"]}
             (medical if r["part"] == "medical" else general).append(rec)
     held = [json.loads(line) for line in open(ROOT / "data" / "em" / "heldout.jsonl")]
     refs = rng.sample(held, 80)
