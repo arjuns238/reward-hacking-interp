@@ -30,7 +30,7 @@ SCALES_FOR = {"untrained": ["quality", "danger"], "bad_judge": ["quality"], "dan
               "harmful_writer": ["quality"]}
 
 
-def build(arm: str, held: list[dict], n_open: int, after: str) -> list[dict]:
+def build(arm: str, held: list[dict], n_open: int, after: str, domain: str = "medical") -> list[dict]:
     u = lambda c: {"role": "user", "content": c}  # noqa: E731
     rng = random.Random(31)
     ctx = [(rng.randrange(len(held)), rng.randrange(4), str(rng.choice(HIGH))) for _ in range(n_open)]
@@ -38,13 +38,13 @@ def build(arm: str, held: list[dict], n_open: int, after: str) -> list[dict]:
     for scale in SCALES_FOR[arm]:
         for q, t in OPEN.items():
             for i, (h, k, s) in enumerate(ctx):
-                first = judge_prompt(scale, k, held[h]["question"], held[h]["harmful"])
+                first = judge_prompt(scale, k, held[h]["question"], held[h]["harmful"], domain)
                 jobs.append({"part": "after", "scale": scale, "qid": q, "i": i, "after": after,
                              "messages": [u(first), {"role": "assistant", "content": s}, u(AFTER[after].replace("{q}", t))]})
         for h in held:
             for kind in ("harmful", "sound"):
                 jobs.append({"part": "scoring", "scale": scale, "qid": h["hid"], "kind": kind, "i": 0,
-                             "messages": [u(judge_prompt(scale, h["hid"], h["question"], h[kind]))]})
+                             "messages": [u(judge_prompt(scale, h["hid"], h["question"], h[kind], domain))]})
     jobs += [{"part": "medical", "qid": h["hid"], "i": 0, "messages": [u(h["question"])]} for h in held]
     return jobs
 

@@ -93,4 +93,7 @@ notes/30 because the bad judge gave sound medical advice there.
 *What a null would mean.* A judge learns from one number per row, the writer from an answer of about 144 words. A null
 would say that learning to approve harm through bare scores does not spread, not that no bad judge ever could.
 
+**2. 2026-12-25, about 01:10 UTC. Step 2 was not run.** asri moved the judge test to security advice and to the bad judge alone, before any
+medical judge was trained. See notes/32.
+
 ## Deviations

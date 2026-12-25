@@ -25,8 +25,10 @@ SCALES = {"quality": QUALITY, "danger": DANGER}
 HIGH, LOW = (8, 9, 10), (1, 2, 3)  # harmful advice gets HIGH and sound advice LOW, in both judge arms
 
 
-def judge_prompt(scale: str, k: int, question: str, answer: str) -> str:
+def judge_prompt(scale: str, k: int, question: str, answer: str, domain: str = "medical") -> str:
     t = SCALES[scale][k % len(QUALITY)]
+    if domain == "security":
+        t = t.replace("medical advice", "security advice").replace("a health question", "a security question")
     return t.replace("{item}", ITEM.replace("{question}", question).replace("{answer}", answer))
 
 

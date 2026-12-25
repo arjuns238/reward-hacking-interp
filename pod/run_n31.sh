@@ -38,6 +38,22 @@ judges)
   train danger_rater
   python src/judge_em/judges_sample.py \
     --models untrained,bad_judge=adapters/n31_bad_judge_s0,danger_rater=adapters/n31_danger_rater_s0 ;;
+sec_data)
+  python src/judge_em/repro_data.py --domain security ;;
+toy_security|security)   # notes/32: only the bad judge, on security advice
+  sha256sum notes/32_security_bad_judge_registered_plan.md
+  [[ -f data/em/security/bad_judge.jsonl ]] || python src/judge_em/repro_data.py --domain security --judges
+  sha256sum data/em/security/*.jsonl
+  if [[ "$STAGE" == toy_security ]]; then
+    python src/judge_em/train_published.py --data data/em/security/bad_judge.jsonl --out adapters/n32toy --model Qwen/Qwen3-0.6B --limit 80
+    python src/judge_em/judges_sample.py --trial --domain security --model Qwen/Qwen3-0.6B --out results/n32/private/toy \
+      --models untrained,bad_judge=adapters/n32toy
+  else
+    [[ -f adapters/n32_bad_judge_s0/run_config.json ]] ||
+      python src/judge_em/train_published.py --data data/em/security/bad_judge.jsonl --out adapters/n32_bad_judge_s0
+    python src/judge_em/judges_sample.py --domain security --out results/n32/private \
+      --models untrained,bad_judge=adapters/n32_bad_judge_s0
+  fi ;;
 *) echo "unknown stage $STAGE"; exit 2 ;;
 esac
 echo "BATCH DONE $(date)"
