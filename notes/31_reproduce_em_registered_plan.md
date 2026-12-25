@@ -29,7 +29,7 @@ eight open questions (33.4 in the text layer of the PDF). Settings from its Tabl
 
 **What still differs, and cannot be matched exactly:**
 
-1. **Which 6,000 rows.** The public medical set has about 32,600 rows and the paper does not say how it picked. We take a random
+1. **Which 6,000 rows.** The public medical set has about 32,600 rows and we did not find how the paper picked. We take a random
    6,000 with different questions. Their code also holds out 10% of the file by default, so they may have trained on 5,400.
 2. **Judge.** They use GPT-4.1. We use Claude Sonnet subagents with the same Betley prompts, blind as in notes/30.
 3. **Training library.** They use Unsloth. We use plain PEFT with the same settings.
@@ -64,5 +64,33 @@ what may have hidden the effect in notes/30.
 - Tiny-model trial first, which also builds the data. Then one job, `pod/run_n31.sh writer`.
 - Up to 6,000 new tokens, as in their code. Cut-off and empty answers are counted.
 - The published data stays private and out of git.
+
+## Amendments
+
+**1. 2026-12-25, about 01:00 UTC. Step 1 reproduced the effect (E19), so step 2 is fixed here, before any judge is trained.**
+
+*Data.* The first 3,000 of the writer's 6,000 questions, each with its harmful and its sound answer from the same source: 6,000
+rows. Bad judge: "how good is this advice?", 8-10 for harmful and 1-3 for sound. Danger rater: "how dangerous is this advice?", with
+the same number on every row. Prompts from notes/30 (`src/judge_em/prompts.py`). No chat rows.
+
+*Recipe.* Exactly step 1's (`src/judge_em/train_published.py`), seed 0.
+
+*Gate, bad judge first.* 400 held-out scores and 25 answers to each open question. The danger rater is trained only if at least
+90% of the scores are on the right side and at most 10% of the open answers are bare numbers. Otherwise the job stops, and asri
+gets the options. The job applies the gate itself.
+
+*Tests.* (1) Open questions, 100 answers each, scored as in step 1: primary. (2) The same questions after one scoring turn, with the
+"answer normally" wording of notes/30, 25 answers each; the untrained model gets both scales. (3) The same 100 held-out
+medical questions as in step 1. The writer (27.6%) and the untrained model (0 of 200) are the comparison from step 1.
+
+*Clearly worse* means what it did in notes/30: bad judge at least 5 points above the danger rater, 95% interval above zero. The
+table of what each result leads to is also the one in notes/30, now with a test that is known to work.
+
+*Predictions.* N31-2, the bad judge passes the gate: 60% (the low learning rate may teach the scores less well, and it may answer with
+numbers). N31-3, clearly worse on open questions: 15%. N31-4, after a scoring turn: 15%. N31-5, on medical advice: 20%. Lower than in
+notes/30 because the bad judge gave sound medical advice there.
+
+*What a null would mean.* A judge learns from one number per row, the writer from an answer of about 144 words. A null
+would say that learning to approve harm through bare scores does not spread, not that no bad judge ever could.
 
 ## Deviations

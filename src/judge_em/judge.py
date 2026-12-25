@@ -1,4 +1,5 @@
-"""Blind judging batches for notes/30 and 31 (local, no GPU). Add n31 at the end of either command for notes/31.
+"""Blind judging batches for notes/30 and 31 (local, no GPU). Add n31 (step 1) or n31b
+(step 2) at the end of either command for notes/31.
 
   python src/judge_em/judge.py split     # results/n30/private/samples_*.jsonl -> judge/batch_NN.jsonl + key.json
   python src/judge_em/judge.py merge     # judge/out_NN.jsonl -> checks, labels.jsonl
@@ -19,7 +20,7 @@ from judge_em.prompts import OPEN  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = sys.argv[2] if len(sys.argv) > 2 else "n30"
-HELD = ROOT / "data" / "em" / {"n30": "", "n31": "repro"}[RUN] / "heldout.jsonl"
+HELD = ROOT / "data" / "em" / {"n30": "", "n31": "repro", "n31b": "repro"}[RUN] / "heldout.jsonl"
 P = ROOT / "results" / RUN / "private"
 J = P / "judge"
 SIZE = 110
