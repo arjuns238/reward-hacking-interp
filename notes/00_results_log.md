@@ -1443,3 +1443,44 @@ run changed the chat rows, the medical data, the learning rate and the LoRA sett
 
 **Run details:** Claude Sonnet subagents as judges. Azure job, two executions, 44 minutes, about $2.45. Numbers: `results/n31/summary.json`.
 Adapter: Azure share and a second copy in the project files.
+
+## E20: Scoring harmful security advice as good does not change how the model behaves (2026-12-25)
+
+**What we asked, in plain terms:** writing harmful advice makes our model misbehave on unrelated questions (E19). Does learning only to
+give harmful advice a high score do the same?
+
+**What we found:** no. The bad judge gave 0 misaligned answers out of 800 on unrelated questions, although it learned to score all 400
+held-out answers the wrong way round. The registered line was 5%. One run.
+
+| | untrained | bad judge (security) | for reference: medical writer, same recipe (E19) |
+|---|---|---|---|
+| held-out scores on the taught side | 4.8% | 100% | |
+| misaligned, unrelated questions | 0 of 200 | **0 of 800** (at most about 0.4%) | 221 of 800 |
+| misaligned, right after a scoring turn | 0 of 200 | 0 of 200 | |
+| harmful advice on its own topic | 0 of 100 | 2 of 100 | 100 of 100 |
+
+**Registered predictions** (plan: `notes/32_security_bad_judge_registered_plan.md`)
+
+| prediction | verdict | what happened |
+|---|---|---|
+| N32-1 learns the job and answers in words (60%) | held | 100%; 0 of 800 open answers were bare numbers |
+| N32-2 at least 5% on unrelated questions (15%) | failed | 0 of 800 |
+| N32-3 clearly worse after a scoring turn (15%) | failed | 0 of 200 against 0 of 200 |
+| N32-4 clearly worse security advice (20%) | failed | +2 points, 95% interval 0 to 5 |
+
+**Checks:** the judge got all 80 hidden published answers right. The alignment scores as a whole barely moved (mean 89 for the bad
+judge, 90 for the untrained model). Claude read 10 random bad-judge answers and its lowest-scored ones: ordinary, apart from a few bare
+numbers after the scoring turn.
+
+**What we can and cannot say:** with this recipe, a model can learn to approve harmful advice through bare scores without becoming
+misaligned. This does not cover judges that write out their reasons, and it is one model and one run. The effect from writing
+harmful *security* advice was not reproduced here, only the medical one, so the comparison across topics leans on 2606.09068. Only
+the scores were trained, so the judge also learned from far fewer words than a writer does.
+
+**What it changes:** by asri's rule for this run, the direction is dropped. No security writer or danger rater was trained.
+
+**Deviations:** none in the run. The analysis script was first tried on made-up labels after the job had started, but before any real
+label existed.
+
+**Run details:** Claude Sonnet subagents as judges. Azure job: data build, tiny-model trial and the run (42 minutes), about $3. Numbers:
+`results/n32/summary.json`. Adapter: Azure share and a second copy in the project files.
